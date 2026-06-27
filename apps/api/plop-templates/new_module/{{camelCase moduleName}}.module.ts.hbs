@@ -1,0 +1,12 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { {{properCase moduleName}} } from './{{camelCase moduleName}}.entity';
+import { {{properCase moduleName}}Service } from './{{camelCase moduleName}}.service';
+import { {{properCase moduleName}}Resolver } from './{{camelCase moduleName}}.resolver';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([{{properCase moduleName}}])],
+  providers: [{{properCase moduleName}}Service, {{properCase moduleName}}Resolver],
+  exports: [{{properCase moduleName}}Service],
+})
+export class {{properCase moduleName}}Module {}

@@ -1,0 +1,22 @@
+targets:
+  $default:
+    builders:
+      ferry_generator|ferry_generator:
+        options:
+          schema: lib/graphql/api_schema.graphql
+          output_directory: lib/graphql/__generated__
+          add_typename: true
+      slang_build_runner:
+        options:
+          base_locale: en
+          fallback_strategy: base_locale
+          input_directory: lib/i18n
+          input_file_pattern: .i18n.json
+          output_directory: lib/i18n
+          output_file_name: strings.g.dart
+          locale_handling: true
+          flutter_integration: true
+          timestamp: false
+      go_router_builder:
+        options:
+          typed_redirect: true

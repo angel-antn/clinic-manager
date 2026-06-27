@@ -1,0 +1,9 @@
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.fvm/flutter_sdk
+lib/graphql/__generated__/
+lib/i18n/strings.g.dart
+lib/router/app_router.g.dart
+pubspec.lock

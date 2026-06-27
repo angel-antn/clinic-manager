@@ -1,0 +1,12 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { {{properCase moduleName}} } from './{{camelCase moduleName}}.entity';
+
+@Injectable()
+export class {{properCase moduleName}}Service {
+  constructor(
+    @InjectRepository({{properCase moduleName}})
+    private readonly repository: Repository<{{properCase moduleName}}>,
+  ) {}
+}

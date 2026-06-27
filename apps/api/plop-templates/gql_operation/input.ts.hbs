@@ -1,0 +1,7 @@
+import { InputType, Field } from '@nestjs/graphql';
+
+@InputType()
+export class {{properCase operationName}}Input {
+  @Field()
+  inputField: string;
+}

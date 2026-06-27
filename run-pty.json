@@ -1,0 +1,44 @@
+[
+  {
+    "title": "NestJS API",
+    "command": ["bash", "-c", "cd apps/api && pnpm run start:dev"],
+    "defaultStatus": ["⌛", "S"],
+    "status": {
+      "Nest application successfully started": ["🟢", "S"],
+      "GraphQL playground": ["🟢", "S"],
+      "error TS": ["🔴", "F"],
+      "Error:": ["🔴", "F"]
+    }
+  },
+  {
+    "title": "Angular Web",
+    "command": ["bash", "-c", "cd apps/web && pnpm exec ng serve"],
+    "defaultStatus": ["⌛", "S"],
+    "status": {
+      "Application bundle generation complete": ["🟢", "S"],
+      "Re-optimizing dependencies": ["🟡", "S"],
+      "ERROR": ["🔴", "F"]
+    }
+  },
+  {
+    "title": "GQL Codegen watch",
+    "command": ["bash", "-c", "cd apps/web && pnpm exec graphql-codegen --watch"],
+    "defaultStatus": ["⌛", "S"],
+    "status": {
+      "✔ Generate": ["🟢", "S"],
+      "⚠ Generate": ["🔴", "F"],
+      "failed to run": ["🔴", "F"],
+      "FAILED": ["🔴", "F"]
+    }
+  },
+  {
+    "title": "Astro Landing",
+    "command": ["bash", "-c", "cd apps/landing && pnpm run dev"],
+    "defaultStatus": ["⌛", "S"],
+    "status": {
+      "localhost": ["🟢", "S"],
+      "watching for file changes": ["🟢", "S"],
+      "error": ["🔴", "F"]
+    }
+  }
+]

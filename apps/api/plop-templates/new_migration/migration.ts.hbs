@@ -1,0 +1,13 @@
+import { MigrationInterface, QueryRunner } from 'typeorm';
+
+export class {{properCase migrationName}}{{timestamp}} implements MigrationInterface {
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    // Add migration SQL here
+    // Example: await queryRunner.query(`ALTER TABLE "user" ADD "column" varchar`);
+  }
+
+  public async down(queryRunner: QueryRunner): Promise<void> {
+    // Add rollback SQL here
+    // Example: await queryRunner.query(`ALTER TABLE "user" DROP COLUMN "column"`);
+  }
+}

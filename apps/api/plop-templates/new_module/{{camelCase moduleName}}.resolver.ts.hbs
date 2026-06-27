@@ -1,0 +1,13 @@
+import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
+import { {{properCase moduleName}} } from './{{camelCase moduleName}}.entity';
+import { {{properCase moduleName}}Service } from './{{camelCase moduleName}}.service';
+/* PLOP_INJECT_IMPORT */
+
+@Resolver(() => {{properCase moduleName}})
+export class {{properCase moduleName}}Resolver {
+  constructor(private readonly {{camelCase moduleName}}Service: {{properCase moduleName}}Service) {}
+
+  /* PLOP_INJECT_QUERY */
+
+  /* PLOP_INJECT_MUTATION */
+}

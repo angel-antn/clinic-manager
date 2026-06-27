@@ -1,0 +1,7 @@
+packages:
+  - 'apps/*'
+allowBuilds:
+  '@apollo/protobufjs': true
+  '@nestjs/core': true
+  esbuild: true
+  sharp: true
