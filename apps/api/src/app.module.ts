@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'path';
 import { SdlController } from './graphql/sdl.controller';
 import { AppUserModule } from './modules/appUser/app-user.module';
+import { AuthModule } from './modules/auth/auth.module';
 /* PLOP_INJECT_IMPORT */
 
 @Module({
@@ -26,6 +27,7 @@ import { AppUserModule } from './modules/appUser/app-user.module';
       logging: process.env.NODE_ENV === 'development',
     }),
     AppUserModule,
+    AuthModule,
     /* PLOP_INJECT_MODULE */
   ],
   controllers: [SdlController],
