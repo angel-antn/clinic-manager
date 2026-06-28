@@ -9,6 +9,7 @@ import { AppUserModule } from './modules/appUser/app-user.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { PatientModule } from './modules/patient/patient.module';
 import { MedicalRecordEntryModule } from './modules/medicalRecordEntry/medical-record-entry.module';
+import { StatisticsModule } from './modules/statistics/statistics.module';
 /* PLOP_INJECT_IMPORT */
 
 @Module({
@@ -32,6 +33,7 @@ import { MedicalRecordEntryModule } from './modules/medicalRecordEntry/medical-r
     AuthModule,
     PatientModule,
     MedicalRecordEntryModule,
+    StatisticsModule,
     /* PLOP_INJECT_MODULE */
   ],
   controllers: [SdlController],
