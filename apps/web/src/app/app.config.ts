@@ -8,8 +8,6 @@ import { provideApollo } from 'apollo-angular';
 import { InMemoryCache } from '@apollo/client/core';
 import { HttpLink } from 'apollo-angular/http';
 import { inject } from '@angular/core';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -23,11 +21,6 @@ export const appConfig: ApplicationConfig = {
         link: httpLink.create({ uri: 'http://localhost:3000/graphql' }),
         cache: new InMemoryCache(),
       };
-    }),
-    providePrimeNG({
-      theme: {
-        preset: Aura,
-      },
     }),
   ],
 };

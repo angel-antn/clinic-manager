@@ -12,8 +12,4 @@ echo "=== Angular GraphQL Codegen ==="
 (cd apps/web && pnpm exec graphql-codegen --config codegen.ts)
 
 echo ""
-echo "=== Flutter build_runner Codegen ==="
-(cd apps/mobile && fvm flutter pub run build_runner build --delete-conflicting-outputs)
-
-echo ""
 echo "✅ Codegen complete."

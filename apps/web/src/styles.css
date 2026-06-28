@@ -1,3 +1,398 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* ============================================================
+   Clínica de Takemi — Sistema de diseño (CSS puro, sin Tailwind)
+   Ver docs/design_guide.md para la justificación de cada decisión.
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* -------------------------------------------------- Tokens */
+:root {
+  /* Chrome oscuro (shell) */
+  --tk-navy-900: #0a1a33;
+  --tk-navy-800: #0e2647;
+  --tk-navy-700: #143356;
+
+  /* Azules clínicos */
+  --tk-blue-600: #1d5fa8;
+  --tk-blue-500: #2c8ac9;
+  --tk-cyan-400: #4fc3e8;
+
+  /* Papel de receta */
+  --tk-paper: #eaf2fa;
+  --tk-paper-line: #b9d2e8;
+  --tk-graphite: #2b3a4a;
+
+  /* Acento (amarillo Takemi) */
+  --tk-amber-400: #ffc83d;
+  --tk-amber-500: #f5a623;
+
+  /* Texto sobre chrome */
+  --tk-ink: #edf4fb;
+  --tk-ink-muted: #9db4cc;
+
+  /* Estados clínicos (uso parco) */
+  --tk-ok: #3fb389;
+  --tk-warn: #f5a623;
+  --tk-danger: #e5484d;
+
+  /* Tipografía */
+  --tk-font-display: "Saira Condensed", "Oswald", system-ui, sans-serif;
+  --tk-font-hand: "Caveat", "Kalam", cursive;
+  --tk-font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --tk-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --tk-fs-display: 2.5rem;
+  --tk-fs-h1: 1.75rem;
+  --tk-fs-h2: 1.25rem;
+  --tk-fs-body: 1rem;
+  --tk-fs-small: 0.8125rem;
+  --tk-lh-body: 1.55;
+
+  /* Forma y profundidad */
+  --tk-skew: -8deg;
+  --tk-border: 2px solid var(--tk-navy-900);
+  --tk-shadow-hard: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  --tk-shadow-hard-amber: 6px 6px 0 var(--tk-amber-500);
+  --tk-clip-corner: polygon(0 0, 100% 0, 100% 80%, 92% 100%, 0 100%);
+
+  /* Motion */
+  --tk-ease-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --tk-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tk-dur-fast: 180ms;
+  --tk-dur-base: 240ms;
+  --tk-dur-slow: 320ms;
+}
+
+/* -------------------------------------------------- Base */
+body {
+  font-family: var(--tk-font-sans);
+  font-size: var(--tk-fs-body);
+  line-height: var(--tk-lh-body);
+  color: var(--tk-ink);
+  background: var(--tk-navy-900);
+  background-image:
+    radial-gradient(circle at 15% -10%, rgba(44, 138, 201, 0.18), transparent 45%),
+    radial-gradient(circle at 110% 120%, rgba(255, 200, 61, 0.08), transparent 40%);
+  min-height: 100vh;
+}
+
+/* -------------------------------------------------- Tipografía */
+.tk-title {
+  font-family: var(--tk-font-display);
+  font-size: var(--tk-fs-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: var(--tk-ink);
+}
+.tk-hand {
+  font-family: var(--tk-font-hand);
+  font-size: 1.35rem;
+  color: var(--tk-graphite);
+  transform: rotate(-1.5deg);
+}
+.tk-data {
+  font-family: var(--tk-font-sans);
+  font-size: var(--tk-fs-body);
+  line-height: var(--tk-lh-body);
+  color: var(--tk-graphite);
+}
+.tk-code {
+  font-family: var(--tk-font-mono);
+  letter-spacing: 0.02em;
+}
+
+/* -------------------------------------------------- Forma / motivos */
+.tk-cut {
+  clip-path: var(--tk-clip-corner);
+}
+.tk-stamp {
+  display: inline-block;
+  font-family: var(--tk-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--tk-amber-400);
+  color: var(--tk-navy-900);
+  padding: 0.15em 0.5em;
+  transform: skewX(var(--tk-skew));
+  box-shadow: var(--tk-shadow-hard);
+}
+.tk-ruled {
+  background-color: var(--tk-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--tk-paper-line) 31px,
+    var(--tk-paper-line) 32px
+  );
+}
+
+/* -------------------------------------------------- Motion */
+@keyframes tk-wipe {
+  0% {
+    transform: translateX(-110%) skewX(var(--tk-skew));
+  }
+  100% {
+    transform: translateX(110%) skewX(var(--tk-skew));
+  }
+}
+.tk-page-wipe::after {
+  content: "";
+  position: fixed;
+  inset: -20% -20%;
+  background: linear-gradient(120deg, var(--tk-blue-600) 0 60%, var(--tk-amber-400) 60% 100%);
+  animation: tk-wipe var(--tk-dur-slow) var(--tk-ease-snap) forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes tk-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px) skewX(var(--tk-skew));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) skewX(0deg);
+  }
+}
+.tk-list > * {
+  animation: tk-slide-in var(--tk-dur-base) var(--tk-ease-snap) both;
+}
+.tk-list > *:nth-child(1) { animation-delay: 40ms; }
+.tk-list > *:nth-child(2) { animation-delay: 80ms; }
+.tk-list > *:nth-child(3) { animation-delay: 120ms; }
+.tk-list > *:nth-child(4) { animation-delay: 160ms; }
+.tk-list > *:nth-child(5) { animation-delay: 200ms; }
+.tk-list > *:nth-child(6) { animation-delay: 240ms; }
+.tk-list > *:nth-child(7) { animation-delay: 280ms; }
+.tk-list > *:nth-child(8) { animation-delay: 320ms; }
+
+@keyframes tk-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.6) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.95) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+.tk-modal {
+  animation: tk-stamp-in var(--tk-dur-slow) var(--tk-ease-bounce) both;
+}
+
+/* -------------------------------------------------- Botón */
+.tk-btn {
+  font-family: var(--tk-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1rem;
+  padding: 0.6em 1.4em;
+  border: var(--tk-border);
+  cursor: pointer;
+  transform: skewX(var(--tk-skew));
+  box-shadow: var(--tk-shadow-hard);
+  transition:
+    transform var(--tk-dur-fast) var(--tk-ease-snap),
+    box-shadow var(--tk-dur-fast) var(--tk-ease-snap);
+}
+.tk-btn > span {
+  display: inline-block;
+  transform: skewX(8deg);
+}
+.tk-btn:hover {
+  transform: skewX(var(--tk-skew)) translate(-2px, -2px);
+  box-shadow: 9px 9px 0 rgba(0, 0, 0, 0.45);
+}
+.tk-btn:active {
+  transform: skewX(var(--tk-skew)) translate(3px, 3px);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+}
+.tk-btn--primary {
+  background: var(--tk-amber-400);
+  color: var(--tk-navy-900);
+}
+.tk-btn--secondary {
+  background: var(--tk-blue-600);
+  color: var(--tk-ink);
+}
+.tk-btn--danger {
+  background: var(--tk-danger);
+  color: #fff;
+}
+
+/* -------------------------------------------------- Card "ficha clínica" */
+.tk-card {
+  position: relative;
+  background-color: var(--tk-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    var(--tk-paper-line) 31px 32px
+  );
+  border: var(--tk-border);
+  border-left: 6px solid var(--tk-amber-400);
+  box-shadow: var(--tk-shadow-hard);
+  padding: 1.25rem 1.5rem;
+  clip-path: var(--tk-clip-corner);
+  color: var(--tk-graphite);
+}
+.tk-card__title {
+  font-family: var(--tk-font-hand);
+  font-size: 1.6rem;
+  color: var(--tk-blue-600);
+  transform: rotate(-1.5deg);
+  margin-bottom: 0.5rem;
+}
+
+/* -------------------------------------------------- Campo de formulario */
+.tk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.tk-field label {
+  font-family: var(--tk-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--tk-fs-small);
+  color: var(--tk-blue-600);
+}
+.tk-input {
+  font-family: var(--tk-font-sans);
+  font-size: var(--tk-fs-body);
+  color: var(--tk-graphite);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--tk-paper-line);
+  padding: 0.4em 0.2em;
+  transition: border-color var(--tk-dur-fast) var(--tk-ease-snap);
+}
+.tk-input:focus {
+  outline: none;
+  border-bottom-color: var(--tk-amber-400);
+  border-bottom-width: 3px;
+}
+.tk-input--invalid {
+  border-bottom-color: var(--tk-danger);
+}
+
+/* -------------------------------------------------- Navegación / sidebar */
+.tk-nav {
+  background: var(--tk-navy-800);
+  padding: 1rem 0;
+}
+.tk-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--tk-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tk-ink-muted);
+  padding: 0.75rem 1.5rem;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+  transition:
+    color var(--tk-dur-fast),
+    background var(--tk-dur-fast);
+}
+.tk-nav__item:hover {
+  color: var(--tk-ink);
+  background: var(--tk-navy-700);
+}
+.tk-nav__item.is-active {
+  color: var(--tk-amber-400);
+  border-left-color: var(--tk-amber-400);
+  background: linear-gradient(90deg, rgba(255, 200, 61, 0.12), transparent);
+}
+
+/* -------------------------------------------------- Tabla / listado */
+.tk-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--tk-paper);
+}
+.tk-table thead th {
+  font-family: var(--tk-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--tk-fs-small);
+  text-align: left;
+  background: var(--tk-navy-800);
+  color: var(--tk-ink);
+  padding: 0.6rem 1rem;
+}
+.tk-table tbody td {
+  font-family: var(--tk-font-sans);
+  color: var(--tk-graphite);
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--tk-paper-line);
+}
+.tk-table tbody tr:nth-child(even) {
+  background: rgba(185, 210, 232, 0.18);
+}
+.tk-table tbody tr:hover {
+  background: rgba(255, 200, 61, 0.16);
+}
+
+/* -------------------------------------------------- Badge / sello */
+.tk-badge {
+  display: inline-block;
+  font-family: var(--tk-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--tk-fs-small);
+  padding: 0.15em 0.6em;
+  border: 2px solid currentColor;
+  transform: skewX(var(--tk-skew));
+}
+.tk-badge > span {
+  display: inline-block;
+  transform: skewX(8deg);
+}
+.tk-badge--admin { color: var(--tk-amber-500); }
+.tk-badge--recept { color: var(--tk-blue-600); }
+.tk-badge--active { color: var(--tk-ok); }
+.tk-badge--inactive { color: var(--tk-ink-muted); }
+
+/* -------------------------------------------------- Modal / diálogo */
+.tk-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 26, 51, 0.7);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}
+.tk-modal {
+  background: var(--tk-paper);
+  border: var(--tk-border);
+  border-top: 6px solid var(--tk-amber-400);
+  box-shadow: var(--tk-shadow-hard);
+  clip-path: var(--tk-clip-corner);
+  padding: 1.5rem 2rem;
+  max-width: 32rem;
+  color: var(--tk-graphite);
+}
+
+/* -------------------------------------------------- Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

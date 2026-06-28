@@ -30,15 +30,5 @@
       "failed to run": ["🔴", "F"],
       "FAILED": ["🔴", "F"]
     }
-  },
-  {
-    "title": "Astro Landing",
-    "command": ["bash", "-c", "cd apps/landing && pnpm run dev"],
-    "defaultStatus": ["⌛", "S"],
-    "status": {
-      "localhost": ["🟢", "S"],
-      "watching for file changes": ["🟢", "S"],
-      "error": ["🔴", "F"]
-    }
   }
 ]

@@ -10,7 +10,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 API_URL="http://localhost:3000/graphql/sdl"
-FLUTTER_SCHEMA="apps/mobile/lib/graphql/api_schema.graphql"
 ANGULAR_SCHEMA="apps/web/src/graphql/api_schema.graphql"
 
 HEADER="# DO NOT EDIT DIRECTLY
@@ -41,17 +40,11 @@ fi
 {
   printf "%s\n" "$HEADER"
   cat /tmp/clinic_manager_schema.graphql
-} > "$FLUTTER_SCHEMA"
-
-{
-  printf "%s\n" "$HEADER"
-  cat /tmp/clinic_manager_schema.graphql
 } > "$ANGULAR_SCHEMA"
 
 rm -f /tmp/clinic_manager_schema.graphql
 
 echo "✅ Schema updated:"
-echo "   $FLUTTER_SCHEMA"
 echo "   $ANGULAR_SCHEMA"
 echo ""
 echo "Run \`bash codegen.sh\` to regenerate client types."

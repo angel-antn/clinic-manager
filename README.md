@@ -1,6 +1,6 @@
 # Clinic Manager
 
-NestJS + GraphQL + PostgreSQL + Angular + Flutter monorepo scaffold.
+NestJS + GraphQL + PostgreSQL + Angular monorepo.
 
 ## Stack
 
@@ -8,7 +8,6 @@ NestJS + GraphQL + PostgreSQL + Angular + Flutter monorepo scaffold.
 |---|---|
 | Backend API | NestJS 10 + GraphQL (code-first) + PostgreSQL |
 | Web frontend | Angular 21 + PrimeNG 18 + Tailwind CSS 3 |
-| Mobile app | Flutter 3.27.4 (via FVM) |
 | Database | PostgreSQL 17 |
 
 ---
@@ -31,13 +30,6 @@ npm install -g @angular/cli@21
 npm install -g @nestjs/cli
 ```
 
-### FVM (Flutter Version Manager)
-```bash
-dart pub global activate fvm
-# Then install the required Flutter version:
-fvm install 3.27.4
-```
-
 ### Docker
 - **Docker Desktop** — https://www.docker.com/products/docker-desktop (required for the PostgreSQL container)
 
@@ -55,15 +47,7 @@ pnpm install
 
 This installs dependencies for `apps/api` and `apps/web` via pnpm workspaces — no need to run install separately in each app.
 
-### 2. Install Flutter dependencies
-
-```bash
-cd apps/mobile
-fvm flutter pub get
-cd ../..
-```
-
-### 3. Configure environment
+### 2. Configure environment
 
 ```bash
 cp apps/api/.env.example apps/api/.env
@@ -71,7 +55,7 @@ cp apps/api/.env.example apps/api/.env
 
 The default values work with the local Docker PostgreSQL. Edit `apps/api/.env` if you need to change anything.
 
-### 4. Start PostgreSQL
+### 3. Start PostgreSQL
 
 ```bash
 docker compose up -d
@@ -89,7 +73,7 @@ bash dev.sh
 
 This will:
 1. Kill any process on ports 3000 and 4200
-2. Launch three parallel processes via `run-pty`:
+2. Launch parallel processes via `run-pty`:
 
 | Process | URL |
 |---|---|
@@ -110,7 +94,6 @@ bash get_api_schema.sh
 ```
 
 This calls `GET http://localhost:3000/graphql/sdl` and saves the SDL to:
-- `apps/mobile/lib/graphql/api_schema.graphql`
 - `apps/web/src/graphql/api_schema.graphql`
 
 ### Step 2 — Add your operations
@@ -122,9 +105,6 @@ Edit the placeholder files:
 | Angular | `apps/web/src/graphql/fragments.gql` | Shared fragments |
 | Angular | `apps/web/src/graphql/queries.gql` | Query operations |
 | Angular | `apps/web/src/graphql/mutations.gql` | Mutation operations |
-| Flutter | `apps/mobile/lib/graphql/fragments.graphql` | Shared fragments |
-| Flutter | `apps/mobile/lib/graphql/queries.graphql` | Query operations |
-| Flutter | `apps/mobile/lib/graphql/mutations.graphql` | Mutation operations |
 
 ### Step 3 — Generate types
 
@@ -134,7 +114,6 @@ bash codegen.sh
 
 This runs:
 - **Angular**: `graphql-codegen` → outputs `apps/web/src/graphql/generated/graphql.ts`
-- **Flutter**: `build_runner` → outputs `apps/mobile/lib/graphql/__generated__/`
 
 The Angular codegen also runs in watch mode when `dev.sh` is active (third pane in run-pty).
 
@@ -318,21 +297,6 @@ clinic-manager/
 │   │   │       ├── mutations.gql
 │   │   │       └── generated/          (auto-generated)
 │   │   └── codegen.ts
-│   └── mobile/                 Flutter 3.27.4
-│       ├── lib/
-│       │   ├── main.dart
-│       │   ├── router/
-│       │   │   └── app_router.dart
-│       │   ├── graphql/
-│       │   │   ├── api_schema.graphql  (auto-generated)
-│       │   │   ├── fragments.graphql
-│       │   │   ├── queries.graphql
-│       │   │   ├── mutations.graphql
-│       │   │   └── __generated__/      (auto-generated)
-│       │   └── i18n/
-│       │       └── en.i18n.json
-│       ├── build.yaml
-│       └── pubspec.yaml
 ├── docker-compose.yaml         PostgreSQL only (local dev)
 ├── docker-compose.prod.yaml    API + PostgreSQL (production)
 ├── pnpm-workspace.yaml         pnpm workspace config
