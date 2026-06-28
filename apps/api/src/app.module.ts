@@ -7,6 +7,7 @@ import { join } from 'path';
 import { SdlController } from './graphql/sdl.controller';
 import { AppUserModule } from './modules/appUser/app-user.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { PatientModule } from './modules/patient/patient.module';
 /* PLOP_INJECT_IMPORT */
 
 @Module({
@@ -28,6 +29,7 @@ import { AuthModule } from './modules/auth/auth.module';
     }),
     AppUserModule,
     AuthModule,
+    PatientModule,
     /* PLOP_INJECT_MODULE */
   ],
   controllers: [SdlController],
