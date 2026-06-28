@@ -26,4 +26,19 @@ export class AppUserService {
   findById(id: string): Promise<AppUser | null> {
     return this.repository.findOne({ where: { id } });
   }
+
+  async saveOtp(id: string, otpHash: string, expiresAt: Date): Promise<void> {
+    await this.repository.update(id, {
+      otpCodeHash: otpHash,
+      otpExpiresAt: expiresAt,
+    });
+  }
+
+  async updatePasswordAndClearOtp(id: string, passwordHash: string): Promise<void> {
+    await this.repository.update(id, {
+      passwordHash,
+      otpCodeHash: null,
+      otpExpiresAt: null,
+    });
+  }
 }
