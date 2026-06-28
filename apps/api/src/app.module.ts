@@ -8,6 +8,7 @@ import { SdlController } from './graphql/sdl.controller';
 import { AppUserModule } from './modules/appUser/app-user.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { PatientModule } from './modules/patient/patient.module';
+import { MedicalRecordEntryModule } from './modules/medicalRecordEntry/medical-record-entry.module';
 /* PLOP_INJECT_IMPORT */
 
 @Module({
@@ -30,6 +31,7 @@ import { PatientModule } from './modules/patient/patient.module';
     AppUserModule,
     AuthModule,
     PatientModule,
+    MedicalRecordEntryModule,
     /* PLOP_INJECT_MODULE */
   ],
   controllers: [SdlController],
