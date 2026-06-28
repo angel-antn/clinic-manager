@@ -5,6 +5,7 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'path';
 import { SdlController } from './graphql/sdl.controller';
+import { AppUserModule } from './modules/appUser/app-user.module';
 /* PLOP_INJECT_IMPORT */
 
 @Module({
@@ -24,6 +25,7 @@ import { SdlController } from './graphql/sdl.controller';
       synchronize: process.env.NODE_ENV !== 'production',
       logging: process.env.NODE_ENV === 'development',
     }),
+    AppUserModule,
     /* PLOP_INJECT_MODULE */
   ],
   controllers: [SdlController],
