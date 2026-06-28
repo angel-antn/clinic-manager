@@ -1,0 +1,1 @@
+/Users/angel/Projects/personal/clinic-manager/.agents/skills/frontend-design/SKILL.md

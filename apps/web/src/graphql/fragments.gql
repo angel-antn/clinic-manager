@@ -1,1 +1,8 @@
-# fragments
+fragment UserFields on AppUser {
+  id
+  name
+  lastName
+  email
+  role
+  isActive
+}

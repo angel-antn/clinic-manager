@@ -1,0 +1,8 @@
+<button
+  class="cm-btn"
+  [class]="'cm-btn--' + variant() + (size() ? ' cm-btn--' + size() : '')"
+  [type]="type()"
+  [disabled]="disabled()"
+>
+  <ng-content />
+</button>

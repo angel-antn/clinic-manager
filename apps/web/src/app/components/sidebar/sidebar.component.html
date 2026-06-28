@@ -1,0 +1,31 @@
+<div class="brand">
+  <span class="brand-mark">✚</span>
+  <span class="brand-name">Clinic Manager</span>
+</div>
+
+<nav class="nav-items">
+  <a class="cm-nav__item" routerLink="/patients" routerLinkActive="is-active">
+    Pacientes
+  </a>
+  @if (auth.user()?.role === 'admin') {
+    <a class="cm-nav__item" routerLink="/users" routerLinkActive="is-active">
+      Usuarios
+    </a>
+    <a class="cm-nav__item" routerLink="/statistics" routerLinkActive="is-active">
+      Estadísticas
+    </a>
+  }
+  <a class="cm-nav__item" routerLink="/profile" routerLinkActive="is-active">
+    Perfil
+  </a>
+</nav>
+
+<div class="user-footer">
+  @if (auth.user(); as user) {
+    <p class="user-name">{{ user.name }} {{ user.lastName }}</p>
+    <p class="user-role">{{ user.role }}</p>
+  }
+  <button class="cm-btn cm-btn--ghost cm-btn--sm logout-btn" (click)="auth.logout()">
+    Cerrar sesión
+  </button>
+</div>

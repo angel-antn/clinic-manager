@@ -1,1 +1,5 @@
-# queries
+query Me {
+  me {
+    ...UserFields
+  }
+}

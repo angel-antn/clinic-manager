@@ -1,7 +1,14 @@
 import { Routes } from '@angular/router';
-import { StyleguideComponent } from './styleguide/styleguide.component';
+import { LoginComponent } from './features/auth/pages/login/login.component';
+import { CmShellComponent } from './components/shell/shell.component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: 'styleguide', component: StyleguideComponent },
-  { path: '', redirectTo: 'styleguide', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  {
+    path: '',
+    component: CmShellComponent,
+    canActivate: [authGuard],
+    children: [],
+  },
 ];

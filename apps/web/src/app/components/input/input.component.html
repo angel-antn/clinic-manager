@@ -1,0 +1,16 @@
+<div class="cm-field">
+  @if (label()) {
+    <label [for]="id()">{{ label() }}</label>
+  }
+  <input
+    class="cm-input"
+    [class.cm-input--invalid]="invalid()"
+    [id]="id()"
+    [type]="type()"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    [attr.autocomplete]="autocomplete() || null"
+    [disabled]="disabled()"
+    (input)="onInput($event)"
+  />
+</div>
