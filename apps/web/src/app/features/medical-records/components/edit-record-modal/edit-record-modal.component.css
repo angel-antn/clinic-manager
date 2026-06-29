@@ -1,0 +1,23 @@
+.record-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+textarea.cm-input {
+  resize: vertical;
+  min-height: 4rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 767px) {
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+}

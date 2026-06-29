@@ -33,10 +33,10 @@ export class MedicalRecordEntryService {
     return this.repository.save(entry);
   }
 
-  findByPatient(
+  async findByPatient(
     patientId: string,
-    filter?: { dateFrom?: Date; dateTo?: Date; diagnosis?: string },
-  ): Promise<MedicalRecordEntry[]> {
+    filter?: { dateFrom?: Date; dateTo?: Date; diagnosis?: string; page?: number; limit?: number },
+  ): Promise<{ items: MedicalRecordEntry[]; total: number }> {
     const qb = this.repository
       .createQueryBuilder('e')
       .where('e.patientId = :patientId', { patientId })
@@ -53,7 +53,13 @@ export class MedicalRecordEntryService {
       qb.andWhere('e.diagnosis ILIKE :diag', { diag: `%${filter.diagnosis}%` });
     }
 
-    return qb.getMany();
+    if (filter?.limit) {
+      const page = filter.page ?? 1;
+      qb.skip((page - 1) * filter.limit).take(filter.limit);
+    }
+
+    const [items, total] = await qb.getManyAndCount();
+    return { items, total };
   }
 
   async findById(id: string): Promise<MedicalRecordEntry> {

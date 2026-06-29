@@ -1,0 +1,54 @@
+<article class="record-card">
+  <div class="card-header">
+    <time class="visit-date">{{ formatVisitDate(entry().visitDate) }}</time>
+    @if (isAdmin()) {
+      <div class="card-actions">
+        <button class="icon-btn" type="button" title="Editar" (click)="edit.emit()">
+          <cm-icon name="edit-2" [size]="14" />
+        </button>
+        <button class="icon-btn icon-btn--danger" type="button" title="Eliminar" (click)="delete.emit()">
+          <cm-icon name="trash-2" [size]="14" />
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="card-body">
+    <div class="record-section">
+      <span class="section-label">Motivo</span>
+      <p class="section-text">{{ entry().reason }}</p>
+    </div>
+
+    <div class="record-section">
+      <span class="section-label">Diagnóstico</span>
+      <div class="diagnosis-row">
+        <p class="section-text">{{ entry().diagnosis }}</p>
+        @if (entry().icd10Code) {
+          <span class="icd-badge">{{ entry().icd10Code }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="record-section">
+      <span class="section-label">Tratamiento</span>
+      <p class="section-text">{{ entry().treatment }}</p>
+    </div>
+
+    @if (entry().notes) {
+      <div class="record-section">
+        <span class="section-label">Observaciones</span>
+        <p class="section-text section-text--notes">{{ entry().notes }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="card-footer">
+    @if (entry().createdBy; as author) {
+      <span class="created-by">
+        <cm-icon name="user" [size]="12" />
+        {{ author.name }} {{ author.lastName }}
+      </span>
+    }
+    <span class="created-at">{{ formatCreatedAt(entry().createdAt) }}</span>
+  </div>
+</article>

@@ -1,0 +1,104 @@
+<div class="records-page">
+  <div class="page-nav">
+    <button class="back-btn" type="button" (click)="goBack()">
+      <cm-icon name="arrow-left" [size]="15" />
+      @if (patient(); as p) { {{ p.name }} {{ p.lastName }} } @else { Paciente }
+    </button>
+  </div>
+
+  <div class="page-header">
+    <div class="page-title-block">
+      <h1 class="page-title">Historia médica</h1>
+      @if (!loading() && total() > 0) {
+        <span class="total-badge">{{ total() }}</span>
+      }
+    </div>
+    @if (isAdmin) {
+      <cm-button variant="gradient" size="sm" (click)="showCreateModal.set(true)">
+        <cm-icon name="plus" [size]="14" />
+        Nueva entrada
+      </cm-button>
+    }
+  </div>
+
+  @if (isAdmin) {
+    <cm-records-filters (filterChange)="onFilterChange($event)" />
+  }
+
+  @if (loading()) {
+    <div class="loading-state">Cargando historia médica…</div>
+  } @else if (error()) {
+    <div class="error-state">{{ error() }}</div>
+  } @else if (entries().length === 0) {
+    <div class="empty-state">
+      <cm-icon name="file-text" [size]="36" />
+      <p class="empty-title">Sin entradas clínicas</p>
+      @if (isAdmin) {
+        <p class="empty-hint">Registra la primera consulta con el botón "Nueva entrada".</p>
+      } @else {
+        <p class="empty-hint">No hay entradas registradas para este paciente.</p>
+      }
+    </div>
+  } @else {
+    <div class="entries-list">
+      @for (entry of entries(); track entry.id) {
+        <cm-record-card
+          [entry]="entry"
+          [isAdmin]="isAdmin"
+          (edit)="editTarget.set(entry)"
+          (delete)="deleteTarget.set(entry)"
+        />
+      }
+    </div>
+
+    @if (showPagination) {
+      <div class="pagination">
+        <cm-button
+          variant="ghost"
+          size="sm"
+          [disabled]="page() === 1"
+          (click)="loadPage(page() - 1)"
+        >
+          <cm-icon name="chevron-left" [size]="14" />
+          Anterior
+        </cm-button>
+        <span class="page-info">Página {{ page() }} de {{ totalPages }}</span>
+        <cm-button
+          variant="ghost"
+          size="sm"
+          [disabled]="page() === totalPages"
+          (click)="loadPage(page() + 1)"
+        >
+          Siguiente
+          <cm-icon name="chevron-right" [size]="14" />
+        </cm-button>
+      </div>
+    }
+  }
+</div>
+
+@if (showCreateModal()) {
+  <cm-create-record-modal
+    [patientId]="patientId"
+    (created)="onEntryCreated($event)"
+    (close)="showCreateModal.set(false)"
+  />
+}
+
+@if (editTarget(); as entry) {
+  <cm-edit-record-modal
+    [entry]="entry"
+    (updated)="onEntryUpdated($event)"
+    (close)="editTarget.set(null)"
+  />
+}
+
+@if (deleteTarget(); as entry) {
+  <cm-confirm-modal
+    title="Eliminar entrada"
+    [message]="'¿Seguro que deseas eliminar la entrada del ' + formatDate(entry.visitDate) + '? Esta acción no se puede deshacer.'"
+    [loading]="deleting()"
+    (confirm)="confirmDelete()"
+    (close)="deleteTarget.set(null)"
+  />
+}

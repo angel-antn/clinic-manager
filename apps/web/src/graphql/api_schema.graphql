@@ -79,6 +79,8 @@ input MedicalEntriesFilterInput {
   dateFrom: DateTime
   dateTo: DateTime
   diagnosis: String
+  limit: Int
+  page: Int
 }
 
 type MedicalRecordEntry {
@@ -114,6 +116,11 @@ type Mutation {
   updateMedicalEntry(input: UpdateMedicalEntryInput!): MedicalRecordEntry!
   updatePatient(input: UpdatePatientInput!): Patient!
   updateUser(input: UpdateUserInput!): AppUser!
+}
+
+type PaginatedMedicalEntries {
+  items: [MedicalRecordEntry!]!
+  total: Int!
 }
 
 type PaginatedUsers {
@@ -153,7 +160,7 @@ type Query {
   frequentDiagnoses(dateRange: DateRangeInput): [DiagnosisRankItem!]!
   globalVisitStats(dateRange: DateRangeInput, granularity: Granularity!): GlobalVisitStats!
   me: AppUser!
-  medicalEntries(filter: MedicalEntriesFilterInput, patientId: ID!): [MedicalRecordEntry!]!
+  medicalEntries(filter: MedicalEntriesFilterInput, patientId: ID!): PaginatedMedicalEntries!
   medicalEntry(id: ID!): MedicalRecordEntry!
   patient(id: ID!): Patient!
   patientVisitStats(patientId: ID!): PatientVisitStats!

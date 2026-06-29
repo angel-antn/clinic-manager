@@ -6,6 +6,7 @@ import { adminGuard } from './guards/admin.guard';
 import { UsersListComponent } from './features/users/pages/users-list/users-list.component';
 import { PatientsListComponent } from './features/patients/pages/patients-list/patients-list.component';
 import { PatientDetailComponent } from './features/patients/pages/patient-detail/patient-detail.component';
+import { RecordsListComponent } from './features/medical-records/pages/records-list/records-list.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -16,6 +17,7 @@ export const routes: Routes = [
     children: [
       { path: 'patients', component: PatientsListComponent },
       { path: 'patients/:id', component: PatientDetailComponent },
+      { path: 'patients/:id/records', component: RecordsListComponent },
       {
         path: 'users',
         component: UsersListComponent,

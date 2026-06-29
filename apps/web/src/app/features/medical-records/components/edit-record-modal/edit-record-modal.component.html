@@ -1,0 +1,81 @@
+<cm-modal title="Editar entrada clínica" (close)="close.emit()">
+  <form class="record-form" (submit)="onSubmit($event)">
+    <div class="cm-field">
+      <label for="er-date">Fecha de consulta</label>
+      <input
+        id="er-date"
+        type="date"
+        class="cm-input"
+        [value]="visitDate()"
+        (change)="visitDate.set($any($event.target).value)"
+      />
+    </div>
+
+    <div class="cm-field">
+      <label for="er-reason">Motivo de consulta</label>
+      <textarea
+        id="er-reason"
+        class="cm-input"
+        rows="2"
+        [value]="reason()"
+        (input)="reason.set($any($event.target).value)"
+      ></textarea>
+    </div>
+
+    <div class="cm-field">
+      <label for="er-diagnosis">Diagnóstico</label>
+      <input
+        id="er-diagnosis"
+        type="text"
+        class="cm-input"
+        [value]="diagnosis()"
+        (input)="diagnosis.set($any($event.target).value)"
+      />
+    </div>
+
+    <div class="cm-field">
+      <label for="er-icd10">CIE-10 (opcional)</label>
+      <input
+        id="er-icd10"
+        type="text"
+        class="cm-input"
+        placeholder="I10"
+        [value]="icd10Code()"
+        (input)="icd10Code.set($any($event.target).value)"
+      />
+    </div>
+
+    <div class="cm-field">
+      <label for="er-treatment">Tratamiento</label>
+      <textarea
+        id="er-treatment"
+        class="cm-input"
+        rows="3"
+        [value]="treatment()"
+        (input)="treatment.set($any($event.target).value)"
+      ></textarea>
+    </div>
+
+    <div class="cm-field">
+      <label for="er-notes">Observaciones (opcional)</label>
+      <textarea
+        id="er-notes"
+        class="cm-input"
+        rows="2"
+        placeholder="Notas adicionales…"
+        [value]="notes()"
+        (input)="notes.set($any($event.target).value)"
+      ></textarea>
+    </div>
+
+    @if (error()) {
+      <p class="cm-alert--error">{{ error() }}</p>
+    }
+    <div class="form-actions">
+      <cm-button variant="ghost" type="button" (click)="close.emit()">Cancelar</cm-button>
+      <cm-button variant="gradient" type="submit" [disabled]="loading() || !canSubmit">
+        {{ loading() ? 'Guardando…' : 'Guardar cambios' }}
+      </cm-button>
+    </div>
+  </form>
+</cm-modal>

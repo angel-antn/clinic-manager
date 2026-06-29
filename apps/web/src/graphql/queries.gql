@@ -24,3 +24,12 @@ query GetPatient($id: ID!) {
     ...PatientFields
   }
 }
+
+query GetMedicalEntries($patientId: ID!, $filter: MedicalEntriesFilterInput) {
+  medicalEntries(patientId: $patientId, filter: $filter) {
+    items {
+      ...MedicalEntryFields
+    }
+    total
+  }
+}

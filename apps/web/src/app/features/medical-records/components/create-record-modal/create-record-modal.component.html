@@ -1,0 +1,84 @@
+<cm-modal title="Nueva entrada clínica" (close)="close.emit()">
+  <form class="record-form" (submit)="onSubmit($event)">
+    <div class="cm-field">
+      <label for="cr-date">Fecha de consulta</label>
+      <input
+        id="cr-date"
+        type="date"
+        class="cm-input"
+        [value]="visitDate()"
+        (change)="visitDate.set($any($event.target).value)"
+      />
+    </div>
+
+    <div class="cm-field">
+      <label for="cr-reason">Motivo de consulta</label>
+      <textarea
+        id="cr-reason"
+        class="cm-input"
+        rows="2"
+        placeholder="Describir el motivo de la consulta…"
+        [value]="reason()"
+        (input)="reason.set($any($event.target).value)"
+      ></textarea>
+    </div>
+
+    <div class="cm-field">
+      <label for="cr-diagnosis">Diagnóstico</label>
+      <input
+        id="cr-diagnosis"
+        type="text"
+        class="cm-input"
+        placeholder="Ej: Hipertensión arterial"
+        [value]="diagnosis()"
+        (input)="diagnosis.set($any($event.target).value)"
+      />
+    </div>
+
+    <div class="cm-field">
+      <label for="cr-icd10">CIE-10 (opcional)</label>
+      <input
+        id="cr-icd10"
+        type="text"
+        class="cm-input"
+        placeholder="I10"
+        [value]="icd10Code()"
+        (input)="icd10Code.set($any($event.target).value)"
+      />
+    </div>
+
+    <div class="cm-field">
+      <label for="cr-treatment">Tratamiento</label>
+      <textarea
+        id="cr-treatment"
+        class="cm-input"
+        rows="3"
+        placeholder="Describir el tratamiento indicado…"
+        [value]="treatment()"
+        (input)="treatment.set($any($event.target).value)"
+      ></textarea>
+    </div>
+
+    <div class="cm-field">
+      <label for="cr-notes">Observaciones (opcional)</label>
+      <textarea
+        id="cr-notes"
+        class="cm-input"
+        rows="2"
+        placeholder="Notas adicionales…"
+        [value]="notes()"
+        (input)="notes.set($any($event.target).value)"
+      ></textarea>
+    </div>
+
+    @if (error()) {
+      <p class="cm-alert--error">{{ error() }}</p>
+    }
+    <div class="form-actions">
+      <cm-button variant="ghost" type="button" (click)="close.emit()">Cancelar</cm-button>
+      <cm-button variant="gradient" type="submit" [disabled]="loading() || !canSubmit">
+        {{ loading() ? 'Guardando…' : 'Guardar entrada' }}
+      </cm-button>
+    </div>
+  </form>
+</cm-modal>

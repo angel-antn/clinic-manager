@@ -1,0 +1,41 @@
+<div class="filters-bar">
+  <div class="filters-fields">
+    <div class="filter-field">
+      <label for="rf-from" class="filter-label">Desde</label>
+      <input
+        id="rf-from"
+        type="date"
+        class="cm-input filter-date"
+        [value]="dateFrom()"
+        (change)="onDateChange('dateFrom', $any($event.target).value)"
+      />
+    </div>
+    <div class="filter-field">
+      <label for="rf-to" class="filter-label">Hasta</label>
+      <input
+        id="rf-to"
+        type="date"
+        class="cm-input filter-date"
+        [value]="dateTo()"
+        (change)="onDateChange('dateTo', $any($event.target).value)"
+      />
+    </div>
+    <div class="filter-field filter-field--grow">
+      <label for="rf-diagnosis" class="filter-label">Diagnóstico</label>
+      <input
+        id="rf-diagnosis"
+        type="text"
+        class="cm-input"
+        placeholder="Filtrar por diagnóstico…"
+        [value]="diagnosis()"
+        (input)="onDiagnosisInput($any($event.target).value)"
+      />
+    </div>
+  </div>
+  @if (hasFilters) {
+    <button class="clear-btn" type="button" (click)="clearFilters()">
+      <cm-icon name="x" [size]="12" />
+      Limpiar
+    </button>
+  }
+</div>

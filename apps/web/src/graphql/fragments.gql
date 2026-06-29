@@ -20,3 +20,21 @@ fragment PatientFields on Patient {
   createdAt
   updatedAt
 }
+
+fragment MedicalEntryFields on MedicalRecordEntry {
+  id
+  patientId
+  visitDate
+  reason
+  diagnosis
+  icd10Code
+  treatment
+  notes
+  createdAt
+  updatedAt
+  createdBy {
+    id
+    name
+    lastName
+  }
+}

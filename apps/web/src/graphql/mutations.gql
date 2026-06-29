@@ -52,3 +52,19 @@ mutation UpdatePatient($input: UpdatePatientInput!) {
     ...PatientFields
   }
 }
+
+mutation CreateMedicalEntry($input: CreateMedicalEntryInput!) {
+  createMedicalEntry(input: $input) {
+    ...MedicalEntryFields
+  }
+}
+
+mutation UpdateMedicalEntry($input: UpdateMedicalEntryInput!) {
+  updateMedicalEntry(input: $input) {
+    ...MedicalEntryFields
+  }
+}
+
+mutation DeleteMedicalEntry($id: ID!) {
+  deleteMedicalEntry(id: $id)
+}

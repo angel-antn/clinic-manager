@@ -12,6 +12,7 @@ import { AppUserService } from '../appUser/app-user.service';
 import { CreateMedicalEntryInput } from './dto/create-medical-entry.input';
 import { UpdateMedicalEntryInput } from './dto/update-medical-entry.input';
 import { MedicalEntriesFilterInput } from './dto/medical-entries-filter.input';
+import { PaginatedMedicalEntries } from './dto/paginated-medical-entries.output';
 /* PLOP_INJECT_IMPORT */
 
 @Resolver(() => MedicalRecordEntry)
@@ -41,14 +42,22 @@ export class MedicalRecordEntryResolver {
   }
 
   @UseGuards(GqlAuthGuard)
-  @Query(() => [MedicalRecordEntry])
+  @Query(() => PaginatedMedicalEntries)
   medicalEntries(
     @Args('patientId', { type: () => ID }) patientId: string,
     @Args('filter', { nullable: true }) filter: MedicalEntriesFilterInput | undefined,
     @CurrentUser() currentUser: AppUser,
-  ): Promise<MedicalRecordEntry[]> {
-    const appliedFilter = currentUser.role === Role.admin ? filter : undefined;
-    return this.medicalRecordEntryService.findByPatient(patientId, appliedFilter);
+  ): Promise<PaginatedMedicalEntries> {
+    const isAdmin = currentUser.role === Role.admin;
+    return this.medicalRecordEntryService.findByPatient(patientId, {
+      page: filter?.page,
+      limit: filter?.limit,
+      ...(isAdmin && {
+        dateFrom: filter?.dateFrom,
+        dateTo: filter?.dateTo,
+        diagnosis: filter?.diagnosis,
+      }),
+    });
   }
 
   @UseGuards(GqlAuthGuard)
