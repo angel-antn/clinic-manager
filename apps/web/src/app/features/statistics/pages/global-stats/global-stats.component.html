@@ -1,0 +1,56 @@
+<div class="page">
+  <nav class="stats-subnav">
+    <a class="subnav-item" routerLink="/statistics/diagnoses" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact: true}">
+      Diagnósticos
+    </a>
+    <a class="subnav-item" routerLink="/statistics/global" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact: true}">
+      Visitas globales
+    </a>
+  </nav>
+
+  <div class="page-header">
+    <h1 class="page-title">Visitas globales</h1>
+  </div>
+
+  <div class="controls">
+    <div class="granularity-tabs">
+      @for (g of granularities; track g.value) {
+        <button
+          class="gran-tab"
+          [class.is-active]="granularity() === g.value"
+          type="button"
+          (click)="setGranularity(g.value)"
+        >{{ g.label }}</button>
+      }
+    </div>
+    <cm-stats-filters
+      [initialFrom]="initialFrom"
+      [initialTo]="initialTo"
+      (filterChange)="onFilterChange($event)"
+    />
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">Cargando estadísticas…</div>
+  } @else if (error()) {
+    <div class="error-state">{{ error() }}</div>
+  } @else if (stats(); as s) {
+    <div class="kpi-grid">
+      <cm-kpi-card label="Total de consultas" [value]="s.totalVisits.toString()" />
+      @if (s.peakPeriod) {
+        <cm-kpi-card label="Período con más visitas" [value]="s.peakPeriod" />
+      }
+    </div>
+
+    @if (s.periods.length > 0) {
+      <div class="chart-card">
+        <cm-bar-chart [data]="periodBars()" [chartHeight]="110" />
+      </div>
+    } @else {
+      <div class="empty-state">
+        <cm-icon name="calendar" [size]="36" />
+        <p>Sin visitas en el período seleccionado.</p>
+      </div>
+    }
+  }
+</div>

@@ -157,7 +157,7 @@ type PeriodVisitCount {
 
 type Query {
   _health: Boolean!
-  frequentDiagnoses(dateRange: DateRangeInput): [DiagnosisRankItem!]!
+  frequentDiagnoses(dateRange: DateRangeInput, patientId: ID): [DiagnosisRankItem!]!
   globalVisitStats(dateRange: DateRangeInput, granularity: Granularity!): GlobalVisitStats!
   me: AppUser!
   medicalEntries(filter: MedicalEntriesFilterInput, patientId: ID!): PaginatedMedicalEntries!

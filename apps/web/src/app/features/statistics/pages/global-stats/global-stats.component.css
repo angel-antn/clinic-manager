@@ -1,0 +1,119 @@
+.page {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.stats-subnav {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+
+.subnav-item {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text3);
+  padding: 0.5rem 1rem;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  text-decoration: none;
+}
+.subnav-item:hover { color: var(--text2); }
+.subnav-item.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.page-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.granularity-tabs {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.gran-tab {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  background: var(--surface);
+  border: none;
+  border-right: 1px solid var(--border);
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gran-tab:last-child { border-right: none; }
+.gran-tab:hover:not(.is-active) { background: var(--surface2); }
+.gran-tab.is-active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 26rem;
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1rem;
+}
+
+.loading-state,
+.error-state {
+  font-size: var(--text-sm);
+  color: var(--text3);
+  padding: 2rem 0;
+}
+.error-state { color: var(--danger); }
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  color: var(--text3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 767px) {
+  .page { padding: 1.25rem 1rem; }
+  .page-title { font-size: var(--text-xl); }
+  .controls { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .kpi-grid { max-width: none; grid-template-columns: 1fr 1fr; }
+}

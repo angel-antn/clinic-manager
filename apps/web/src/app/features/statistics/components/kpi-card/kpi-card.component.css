@@ -1,0 +1,33 @@
+:host { display: block; }
+
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 8rem;
+  justify-content: center;
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.kpi-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text2);
+}
+
+.kpi-sub {
+  font-size: var(--text-xs);
+  color: var(--text3);
+  margin-top: 0.125rem;
+}

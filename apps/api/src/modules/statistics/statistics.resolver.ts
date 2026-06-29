@@ -26,9 +26,10 @@ export class StatisticsResolver {
 
   @Query(() => [DiagnosisRankItem])
   frequentDiagnoses(
+    @Args('patientId', { type: () => ID, nullable: true }) patientId?: string,
     @Args('dateRange', { nullable: true }) dateRange?: DateRangeInput,
   ): Promise<DiagnosisRankItem[]> {
-    return this.statisticsService.frequentDiagnoses(dateRange);
+    return this.statisticsService.frequentDiagnoses(patientId, dateRange);
   }
 
   @Query(() => GlobalVisitStats)

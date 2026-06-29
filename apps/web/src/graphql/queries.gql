@@ -33,3 +33,35 @@ query GetMedicalEntries($patientId: ID!, $filter: MedicalEntriesFilterInput) {
     total
   }
 }
+
+query GetPatientVisitStats($patientId: ID!) {
+  patientVisitStats(patientId: $patientId) {
+    totalVisits
+    firstVisit
+    lastVisit
+    monthlyAverage
+    last12Months {
+      month
+      count
+    }
+  }
+}
+
+query GetFrequentDiagnoses($patientId: ID, $dateRange: DateRangeInput) {
+  frequentDiagnoses(patientId: $patientId, dateRange: $dateRange) {
+    diagnosis
+    count
+    percentage
+  }
+}
+
+query GetGlobalVisitStats($granularity: Granularity!, $dateRange: DateRangeInput) {
+  globalVisitStats(granularity: $granularity, dateRange: $dateRange) {
+    totalVisits
+    peakPeriod
+    periods {
+      period
+      count
+    }
+  }
+}

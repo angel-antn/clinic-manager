@@ -28,7 +28,7 @@ export class MailService {
     await this.getTransporter().sendMail({
       from,
       to,
-      subject: 'Código de verificación — Clínica Takemi',
+      subject: 'Código de verificación — Clínica',
       text: `Tu código de verificación es: ${otp}\n\nExpira en 10 minutos. Si no lo solicitaste, ignora este mensaje.`,
       html: `
         <p>Tu código de verificación es:</p>

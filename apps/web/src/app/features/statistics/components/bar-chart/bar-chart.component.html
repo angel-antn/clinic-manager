@@ -1,0 +1,12 @@
+<div class="chart-area" [style.height.px]="chartHeight()">
+  @for (bar of data(); track bar.label) {
+    <div class="col" [title]="bar.label + ': ' + bar.value">
+      <div class="fill" [style.height.px]="barPx(bar.value)"></div>
+    </div>
+  }
+</div>
+<div class="chart-labels">
+  @for (bar of data(); track bar.label) {
+    <span class="lbl">{{ bar.label }}</span>
+  }
+</div>

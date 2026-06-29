@@ -30,7 +30,7 @@ async function seed() {
   }
 
   const admin = repo.create({
-    name: process.env.SEED_ADMIN_NAME ?? 'Admin',
+    name: process.env.SEED_ADMIN_NAME ?? 'Tae',
     lastName: process.env.SEED_ADMIN_LAST_NAME ?? 'Takemi',
     email,
     passwordHash: await bcrypt.hash(process.env.SEED_ADMIN_PASSWORD ?? 'changeme123', 12),

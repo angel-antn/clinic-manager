@@ -1,0 +1,23 @@
+<div class="filters">
+  <div class="filter-field">
+    <label class="filter-label">Desde</label>
+    <input
+      class="cm-input filter-date"
+      type="date"
+      [value]="dateFrom()"
+      (change)="onDateChange('dateFrom', $any($event.target).value)"
+    />
+  </div>
+  <div class="filter-field">
+    <label class="filter-label">Hasta</label>
+    <input
+      class="cm-input filter-date"
+      type="date"
+      [value]="dateTo()"
+      (change)="onDateChange('dateTo', $any($event.target).value)"
+    />
+  </div>
+  @if (hasFilters) {
+    <button class="clear-btn" type="button" (click)="clearFilters()">Limpiar</button>
+  }
+</div>

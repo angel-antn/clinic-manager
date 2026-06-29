@@ -1,0 +1,93 @@
+<div class="page">
+  <div class="page-nav">
+    <button class="back-btn" type="button" (click)="goBack()">
+      <cm-icon name="arrow-left" [size]="15" />
+      @if (patient(); as p) { {{ p.name }} {{ p.lastName }} } @else { Paciente }
+    </button>
+  </div>
+
+  <div class="page-header">
+    <h1 class="page-title">Estadísticas</h1>
+    @if (patient(); as p) {
+      <p class="page-subtitle">{{ p.name }} {{ p.lastName }}</p>
+    }
+  </div>
+
+  <nav class="tab-bar">
+    <button
+      class="tab-btn"
+      [class.is-active]="activeTab() === 'visits'"
+      type="button"
+      (click)="activeTab.set('visits')"
+    >Visitas</button>
+    <button
+      class="tab-btn"
+      [class.is-active]="activeTab() === 'diagnoses'"
+      type="button"
+      (click)="activeTab.set('diagnoses')"
+    >Diagnósticos</button>
+  </nav>
+
+  @if (loading()) {
+    <div class="loading-state">Cargando estadísticas…</div>
+  } @else if (error()) {
+    <div class="error-state">{{ error() }}</div>
+  } @else {
+
+    @if (activeTab() === 'visits') {
+      @if (stats(); as s) {
+        <div class="kpi-grid">
+          <cm-kpi-card label="Total de consultas" [value]="s.totalVisits.toString()" />
+          <cm-kpi-card label="Primera consulta" [value]="formatDate(s.firstVisit)" />
+          <cm-kpi-card label="Última consulta" [value]="formatDate(s.lastVisit)" />
+          <cm-kpi-card
+            label="Promedio mensual"
+            [value]="formatAvg(s.monthlyAverage)"
+            subtext="consultas por mes"
+          />
+        </div>
+
+        @if (s.totalVisits > 0) {
+          <div class="chart-section">
+            <h2 class="section-title">Distribución mensual — últimos 12 meses</h2>
+            <div class="chart-card">
+              <cm-bar-chart [data]="monthlyBars()" [chartHeight]="110" />
+            </div>
+          </div>
+        }
+      } @else {
+        <div class="empty-state">
+          <cm-icon name="bar-chart-2" [size]="36" />
+          <p>Sin datos de visitas para este paciente.</p>
+        </div>
+      }
+    }
+
+    @if (activeTab() === 'diagnoses') {
+      @if (diagnoses().length === 0) {
+        <div class="empty-state">
+          <cm-icon name="clipboard" [size]="36" />
+          <p>Sin diagnósticos registrados.</p>
+        </div>
+      } @else {
+        <div class="ranking-card">
+          @for (item of diagnoses(); track item.diagnosis; let i = $index) {
+            <div class="ranking-row">
+              <span class="rank-num">{{ i + 1 }}</span>
+              <div class="rank-info">
+                <span class="rank-name">{{ item.diagnosis }}</span>
+                <div class="rank-bar-track">
+                  <div class="rank-bar-fill" [style.width.%]="item.percentage"></div>
+                </div>
+              </div>
+              <div class="rank-stats">
+                <span class="rank-count">{{ item.count }}</span>
+                <span class="rank-pct">{{ item.percentage.toFixed(1) }}%</span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  }
+</div>

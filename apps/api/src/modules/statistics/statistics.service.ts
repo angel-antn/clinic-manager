@@ -48,10 +48,14 @@ export class StatisticsService {
     };
   }
 
-  async frequentDiagnoses(dateRange?: DateRangeInput): Promise<DiagnosisRankItem[]> {
+  async frequentDiagnoses(patientId?: string, dateRange?: DateRangeInput): Promise<DiagnosisRankItem[]> {
     const params: unknown[] = [];
     const conditions: string[] = [];
 
+    if (patientId) {
+      params.push(patientId);
+      conditions.push(`patient_id = $${params.length}`);
+    }
     if (dateRange?.dateFrom) {
       params.push(dateRange.dateFrom);
       conditions.push(`visit_date >= $${params.length}`);

@@ -1,0 +1,44 @@
+<div class="page">
+  <nav class="stats-subnav">
+    <a class="subnav-item" routerLink="/statistics/diagnoses" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact: true}">
+      Diagnósticos
+    </a>
+    <a class="subnav-item" routerLink="/statistics/global" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact: true}">
+      Visitas globales
+    </a>
+  </nav>
+
+  <div class="page-header">
+    <h1 class="page-title">Top diagnósticos</h1>
+    <cm-stats-filters (filterChange)="onFilterChange($event)" />
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">Cargando diagnósticos…</div>
+  } @else if (error()) {
+    <div class="error-state">{{ error() }}</div>
+  } @else if (items().length === 0) {
+    <div class="empty-state">
+      <cm-icon name="clipboard" [size]="36" />
+      <p>No hay diagnósticos en el período seleccionado.</p>
+    </div>
+  } @else {
+    <div class="ranking-card">
+      @for (item of items(); track item.diagnosis; let i = $index) {
+        <div class="ranking-row">
+          <span class="rank-num">{{ i + 1 }}</span>
+          <div class="rank-info">
+            <span class="rank-name">{{ item.diagnosis }}</span>
+            <div class="rank-bar-track">
+              <div class="rank-bar-fill" [style.width.%]="item.percentage"></div>
+            </div>
+          </div>
+          <div class="rank-stats">
+            <span class="rank-count">{{ item.count }}</span>
+            <span class="rank-pct">{{ item.percentage.toFixed(1) }}%</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

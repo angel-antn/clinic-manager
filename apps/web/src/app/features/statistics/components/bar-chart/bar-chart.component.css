@@ -1,0 +1,42 @@
+:host { display: block; }
+
+.chart-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  padding: 0 2px;
+}
+
+.col {
+  flex: 1;
+  min-width: 28px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.fill {
+  width: 100%;
+  background: var(--accent);
+  border-radius: 3px 3px 0 0;
+  min-height: 0;
+}
+
+.chart-labels {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.lbl {
+  flex: 1;
+  min-width: 28px;
+  font-size: 0.6rem;
+  color: var(--text3);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
