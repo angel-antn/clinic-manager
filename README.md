@@ -7,7 +7,7 @@ NestJS + GraphQL + PostgreSQL + Angular monorepo.
 | Layer | Technology |
 |---|---|
 | Backend API | NestJS 10 + GraphQL (code-first) + PostgreSQL |
-| Web frontend | Angular 21 + PrimeNG 18 + Tailwind CSS 3 |
+| Web frontend | Angular 22 + Apollo Angular |
 | Database | PostgreSQL 17 |
 
 ---
@@ -17,12 +17,12 @@ NestJS + GraphQL + PostgreSQL + Angular monorepo.
 Install the following tools before getting started:
 
 ### Node.js & pnpm
-- **Node.js** v22+ — https://nodejs.org
+- **Node.js** v24 — https://nodejs.org
 - **pnpm** v10+ — https://pnpm.io/installation
 
 ### Angular CLI
 ```bash
-npm install -g @angular/cli@21
+npm install -g @angular/cli@22
 ```
 
 ### Nest CLI
@@ -287,7 +287,7 @@ clinic-manager/
 │   │   │       └── sdl.controller.ts   GET /graphql/sdl
 │   │   ├── Dockerfile
 │   │   └── .env.example
-│   ├── web/                    Angular 21
+│   ├── web/                    Angular 22
 │   │   ├── src/
 │   │   │   ├── app/
 │   │   │   └── graphql/

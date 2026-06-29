@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | Layer | Technology |
 |---|---|
 | Backend API | NestJS 10 + GraphQL (code-first) + TypeORM + PostgreSQL 17 |
-| Web frontend | Angular 21 + Apollo Angular |
+| Web frontend | Angular 22 + Apollo Angular |
 | Monorepo | pnpm workspaces |
 
 ## Commands
