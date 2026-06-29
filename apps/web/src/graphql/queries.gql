@@ -3,3 +3,12 @@ query Me {
     ...UserFields
   }
 }
+
+query GetUsers($filter: UsersFilterInput) {
+  users(filter: $filter) {
+    items {
+      ...UserFields
+    }
+    total
+  }
+}

@@ -1,0 +1,47 @@
+<cm-modal title="Editar usuario" (close)="close.emit()">
+  <form class="form" (submit)="onSubmit($event)">
+    <div class="email-row">
+      <span class="email-label">Correo</span>
+      <span class="email-value">{{ user().email }}</span>
+    </div>
+    <div class="row-2">
+      <cm-input
+        label="Nombre"
+        id="eu-name"
+        [value]="name()"
+        (valueChange)="name.set($event)"
+      />
+      <cm-input
+        label="Apellido"
+        id="eu-last-name"
+        [value]="lastName()"
+        (valueChange)="lastName.set($event)"
+      />
+    </div>
+    <div class="cm-field">
+      <label for="eu-role">Rol</label>
+      <select
+        id="eu-role"
+        class="cm-input"
+        [value]="role()"
+        (change)="role.set($any($event.target).value)"
+      >
+        <option value="receptionist">Recepcionista</option>
+        <option value="admin">Administrador</option>
+      </select>
+    </div>
+    @if (error()) {
+      <p class="cm-alert--error">{{ error() }}</p>
+    }
+    <div class="actions">
+      <cm-button variant="ghost" type="button" (click)="close.emit()">Cancelar</cm-button>
+      <cm-button
+        variant="primary"
+        type="submit"
+        [disabled]="loading() || !name() || !lastName()"
+      >
+        {{ loading() ? 'Guardando…' : 'Guardar cambios' }}
+      </cm-button>
+    </div>
+  </form>
+</cm-modal>

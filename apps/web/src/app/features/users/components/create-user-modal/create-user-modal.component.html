@@ -1,0 +1,72 @@
+<cm-modal [title]="modalTitle" [description]="modalDescription" (close)="onClose()">
+  @if (phase() === 'form') {
+    <form class="form" (submit)="onSubmit($event)">
+      <div class="row-2">
+        <cm-input
+          label="Nombre"
+          id="cu-name"
+          placeholder="Ana"
+          [value]="name()"
+          (valueChange)="name.set($event)"
+        />
+        <cm-input
+          label="Apellido"
+          id="cu-last-name"
+          placeholder="García"
+          [value]="lastName()"
+          (valueChange)="lastName.set($event)"
+        />
+      </div>
+      <cm-input
+        label="Correo electrónico"
+        id="cu-email"
+        type="email"
+        placeholder="ana@clinica.local"
+        autocomplete="off"
+        [value]="email()"
+        (valueChange)="email.set($event)"
+      />
+      <div class="cm-field">
+        <label for="cu-role">Rol</label>
+        <select
+          id="cu-role"
+          class="cm-input"
+          [value]="role()"
+          (change)="role.set($any($event.target).value)"
+        >
+          <option value="receptionist">Recepcionista</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </div>
+      @if (error()) {
+        <p class="cm-alert--error">{{ error() }}</p>
+      }
+      <div class="actions">
+        <cm-button variant="ghost" type="button" (click)="onClose()">Cancelar</cm-button>
+        <cm-button
+          variant="gradient"
+          type="submit"
+          [disabled]="loading() || !name() || !lastName() || !email()"
+        >
+          {{ loading() ? 'Creando…' : 'Crear usuario' }}
+        </cm-button>
+      </div>
+    </form>
+  } @else {
+    <div class="reveal">
+      <p class="reveal-label">Contraseña temporal</p>
+      <div class="password-block">
+        <code class="password-text">{{ tempPassword() }}</code>
+        <button class="copy-btn" type="button" (click)="copyPassword()">
+          <cm-icon [name]="copied() ? 'check' : 'copy'" [size]="15" />
+        </button>
+      </div>
+      <p class="reveal-hint">
+        El usuario deberá cambiar esta contraseña en su próximo acceso.
+      </p>
+      <div class="actions">
+        <cm-button variant="primary" (click)="onClose()">Entendido</cm-button>
+      </div>
+    </div>
+  }
+</cm-modal>

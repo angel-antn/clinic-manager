@@ -139,6 +139,26 @@ Flujo de tipos: tras cada batch de backend nuevo → `pnpm get-schema` (actualiz
 `mutations.gql` → `pnpm codegen` (genera servicios Angular tipados en `graphql/generated/graphql.ts`).
 Componentes standalone + signals + control flow (`@if`, `@else`).
 
+### Principios de responsive (obligatorio en cada batch)
+
+- **Breakpoint único: 767px.** Por debajo es mobile, por encima desktop. Usar siempre
+  `@media (max-width: 767px)` para overrides mobile. No usar breakpoints intermedios salvo
+  necesidad justificada.
+- **El shell ya es responsive.** El topbar + drawer del sidebar están implementados en
+  `CmShellComponent`; las features no deben preocuparse por el layout exterior.
+- **Páginas: `max-width` + `margin: 0 auto`.** Las páginas de lista/detalle tienen su propio
+  `max-width` en su CSS. En mobile, reducir `padding` de `2rem 2.5rem` a `1.25rem 1rem`.
+- **Tablas: scroll horizontal.** Cualquier tabla debe envolver su `<table>` en un div con
+  `overflow-x: auto; -webkit-overflow-scrolling: touch` y la tabla con `min-width` suficiente
+  (ref. `users-table`: `min-width: 560px`) para que el contenido no se aplaste antes de scrollear.
+- **Divider de fila único.** No poner `border-bottom` en cada `<td>` individual. Usar
+  `box-shadow: 0 1px 0 var(--border)` en `:host` del componente de fila para garantizar una sola
+  línea por fila. Quitar con `:host:last-child { box-shadow: none }`.
+- **Formularios — `(submit)` no `(ngSubmit)`.** Los componentes standalone no importan
+  `FormsModule`, por lo que `(ngSubmit)` no dispara. Usar siempre el evento nativo `(submit)`.
+- **Touch targets mínimo 44px.** Botones de acción en tablas (iconos cuadrados) deben ser al
+  menos 2rem×2rem; en mobile preferir 2.75rem×2.75rem si el espacio lo permite.
+
 ### Principios de componentes (obligatorio en cada batch)
 
 - **Pensar en componentes primero.** Antes de escribir HTML en una página, identificar qué partes

@@ -1,0 +1,29 @@
+<td class="cell cell--name">
+  <span class="full-name">{{ user().name }} {{ user().lastName }}</span>
+</td>
+<td class="cell cell--email">{{ user().email }}</td>
+<td class="cell cell--role">
+  <cm-badge [variant]="roleVariant">{{ roleLabel }}</cm-badge>
+</td>
+<td class="cell cell--status">
+  <cm-badge [variant]="user().isActive ? 'green' : 'red'">
+    {{ user().isActive ? 'Activo' : 'Inactivo' }}
+  </cm-badge>
+</td>
+<td class="cell cell--actions">
+  <cm-button variant="ghost" size="sm" (click)="edit.emit(user())">
+    <cm-icon name="edit-2" [size]="13" />
+    Editar
+  </cm-button>
+  @if (!isSelf()) {
+    <button
+      class="icon-btn"
+      [class.icon-btn--danger]="user().isActive"
+      type="button"
+      [title]="user().isActive ? 'Desactivar' : 'Reactivar'"
+      (click)="toggleActive.emit(user())"
+    >
+      <cm-icon [name]="user().isActive ? 'user-x' : 'user-check'" [size]="14" />
+    </button>
+  }
+</td>

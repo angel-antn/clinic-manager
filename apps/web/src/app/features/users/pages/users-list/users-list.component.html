@@ -1,0 +1,68 @@
+<div class="page">
+  <div class="page-header">
+    <h1 class="page-title">Usuarios</h1>
+    <cm-button variant="gradient" (click)="showCreateModal.set(true)">
+      <cm-icon name="user-plus" [size]="15" />
+      Nuevo usuario
+    </cm-button>
+  </div>
+
+  <div class="toolbar">
+    <cm-input
+      placeholder="Buscar por nombre o correo…"
+      id="users-search"
+      [value]="search()"
+      (valueChange)="onSearchChange($event)"
+    />
+  </div>
+
+  @if (loading() && users().length === 0) {
+    <div class="loading-state">Cargando…</div>
+  } @else {
+    <cm-users-table
+      [users]="users()"
+      [currentUserId]="auth.user()?.id ?? ''"
+      (edit)="editTarget.set($event)"
+      (toggleActive)="onToggleActive($event)"
+    />
+  }
+
+  @if (showPagination) {
+    <div class="pagination">
+      <cm-button
+        variant="ghost"
+        size="sm"
+        [disabled]="page() === 1"
+        (click)="loadPage(page() - 1)"
+      >
+        <cm-icon name="chevron-left" [size]="14" />
+        Anterior
+      </cm-button>
+      <span class="page-info">Página {{ page() }} de {{ totalPages }}</span>
+      <cm-button
+        variant="ghost"
+        size="sm"
+        [disabled]="page() === totalPages"
+        (click)="loadPage(page() + 1)"
+      >
+        Siguiente
+        <cm-icon name="chevron-right" [size]="14" />
+      </cm-button>
+    </div>
+  }
+</div>
+
+@if (showCreateModal()) {
+  <cm-create-user-modal
+    (created)="onUserCreated($event)"
+    (close)="showCreateModal.set(false)"
+  />
+}
+
+@if (editTarget(); as user) {
+  <cm-edit-user-modal
+    [user]="user"
+    (updated)="onUserUpdated($event)"
+    (close)="editTarget.set(null)"
+  />
+}

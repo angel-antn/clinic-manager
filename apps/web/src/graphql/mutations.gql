@@ -11,3 +11,24 @@ mutation RequestPasswordOtp($input: RequestPasswordOtpInput!) {
 mutation ResetPasswordWithOtp($input: ResetPasswordWithOtpInput!) {
   resetPasswordWithOtp(input: $input)
 }
+
+mutation CreateUser($input: CreateUserInput!) {
+  createUser(input: $input) {
+    user {
+      ...UserFields
+    }
+    temporaryPassword
+  }
+}
+
+mutation UpdateUser($input: UpdateUserInput!) {
+  updateUser(input: $input) {
+    ...UserFields
+  }
+}
+
+mutation SetUserActive($input: SetUserActiveInput!) {
+  setUserActive(input: $input) {
+    ...UserFields
+  }
+}

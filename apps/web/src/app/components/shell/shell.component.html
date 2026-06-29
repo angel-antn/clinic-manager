@@ -1,5 +1,16 @@
+<div class="topbar">
+  <button class="hamburger" type="button" (click)="sidebarOpen.set(!sidebarOpen())">
+    <cm-icon [name]="sidebarOpen() ? 'x' : 'menu'" [size]="20" />
+  </button>
+  <span class="topbar-brand">Clínica</span>
+</div>
+
+@if (sidebarOpen()) {
+  <div class="mobile-backdrop" (click)="sidebarOpen.set(false)"></div>
+}
+
 <div class="shell">
-  <cm-sidebar />
+  <cm-sidebar [class.is-open]="sidebarOpen()" />
   <main class="shell-content">
     <router-outlet />
   </main>

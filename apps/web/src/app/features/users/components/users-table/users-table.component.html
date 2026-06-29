@@ -1,0 +1,28 @@
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="th">Nombre</th>
+        <th class="th">Correo</th>
+        <th class="th">Rol</th>
+        <th class="th">Estado</th>
+        <th class="th">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users(); track user.id) {
+        <tr
+          cm-user-row
+          [user]="user"
+          [isSelf]="user.id === currentUserId()"
+          (edit)="edit.emit($event)"
+          (toggleActive)="toggleActive.emit($event)"
+        ></tr>
+      } @empty {
+        <tr>
+          <td class="empty-cell" colspan="5">No se encontraron usuarios.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

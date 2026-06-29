@@ -1,0 +1,45 @@
+.page {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.toolbar {
+  max-width: 22rem;
+}
+
+.loading-state {
+  font-size: var(--text-sm);
+  color: var(--text3);
+  padding: 2rem 0;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.page-info {
+  font-size: var(--text-sm);
+  color: var(--text2);
+}
