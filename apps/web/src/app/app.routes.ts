@@ -4,6 +4,8 @@ import { CmShellComponent } from './components/shell/shell.component';
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 import { UsersListComponent } from './features/users/pages/users-list/users-list.component';
+import { PatientsListComponent } from './features/patients/pages/patients-list/patients-list.component';
+import { PatientDetailComponent } from './features/patients/pages/patient-detail/patient-detail.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -12,12 +14,14 @@ export const routes: Routes = [
     component: CmShellComponent,
     canActivate: [authGuard],
     children: [
+      { path: 'patients', component: PatientsListComponent },
+      { path: 'patients/:id', component: PatientDetailComponent },
       {
         path: 'users',
         component: UsersListComponent,
         canActivate: [adminGuard],
       },
-      { path: '', redirectTo: 'users', pathMatch: 'full' },
+      { path: '', redirectTo: 'patients', pathMatch: 'full' },
     ],
   },
 ];

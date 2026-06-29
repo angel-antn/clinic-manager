@@ -23,7 +23,7 @@
       [users]="users()"
       [currentUserId]="auth.user()?.id ?? ''"
       (edit)="editTarget.set($event)"
-      (toggleActive)="onToggleActive($event)"
+      (delete)="onDeleteUser($event)"
     />
   }
 
@@ -64,5 +64,15 @@
     [user]="user"
     (updated)="onUserUpdated($event)"
     (close)="editTarget.set(null)"
+  />
+}
+
+@if (deleteTarget(); as user) {
+  <cm-confirm-modal
+    title="Eliminar usuario"
+    [message]="'¿Seguro que deseas eliminar a ' + user.name + ' ' + user.lastName + '? Esta acción no se puede deshacer.'"
+    [loading]="deleting()"
+    (confirm)="confirmDeleteUser()"
+    (close)="deleteTarget.set(null)"
   />
 }

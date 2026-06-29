@@ -1,0 +1,74 @@
+<cm-modal title="Editar paciente" (close)="close.emit()">
+  <form class="form" (submit)="onSubmit($event)">
+    <div class="row-2">
+      <cm-input
+        label="Nombre"
+        id="ep-name"
+        [value]="name()"
+        (valueChange)="name.set($event)"
+      />
+      <cm-input
+        label="Apellido"
+        id="ep-last-name"
+        [value]="lastName()"
+        (valueChange)="lastName.set($event)"
+      />
+    </div>
+    <div class="row-2">
+      <div class="cm-field">
+        <label for="ep-birth-date">Fecha de nacimiento</label>
+        <input
+          id="ep-birth-date"
+          type="date"
+          class="cm-input"
+          [value]="birthDate()"
+          (change)="birthDate.set($any($event.target).value)"
+        />
+      </div>
+      <div class="cm-field">
+        <label for="ep-sex">Sexo</label>
+        <select
+          id="ep-sex"
+          class="cm-input"
+          [value]="sex()"
+          (change)="sex.set($any($event.target).value)"
+        >
+          <option value="male">Masculino</option>
+          <option value="female">Femenino</option>
+          <option value="other">Otro</option>
+        </select>
+      </div>
+    </div>
+    <div class="cm-field">
+      <label for="ep-phone">Teléfono</label>
+      <input
+        id="ep-phone"
+        class="cm-input"
+        type="text"
+        inputmode="numeric"
+        placeholder="04121234567"
+        [value]="phone()"
+        (input)="onPhoneInput($any($event.target).value)"
+      />
+    </div>
+    <cm-input
+      label="Dirección (opcional)"
+      id="ep-address"
+      [value]="address()"
+      (valueChange)="address.set($event)"
+    />
+    @if (error()) {
+      <p class="cm-alert--error">{{ error() }}</p>
+    }
+    <div class="actions">
+      <cm-button variant="ghost" type="button" (click)="close.emit()">Cancelar</cm-button>
+      <cm-button
+        variant="gradient"
+        type="submit"
+        [disabled]="loading() || !name() || !lastName() || !birthDate() || !phone()"
+      >
+        {{ loading() ? 'Guardando…' : 'Guardar cambios' }}
+      </cm-button>
+    </div>
+  </form>
+</cm-modal>

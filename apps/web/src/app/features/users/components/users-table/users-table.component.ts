@@ -14,5 +14,5 @@ export class UsersTableComponent {
   readonly currentUserId = input('');
 
   readonly edit = output<UserFieldsFragment>();
-  readonly toggleActive = output<UserFieldsFragment>();
+  readonly delete = output<UserFieldsFragment>();
 }

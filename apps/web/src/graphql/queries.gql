@@ -12,3 +12,15 @@ query GetUsers($filter: UsersFilterInput) {
     total
   }
 }
+
+query GetPatients($search: String) {
+  patients(search: $search) {
+    ...PatientFields
+  }
+}
+
+query GetPatient($id: ID!) {
+  patient(id: $id) {
+    ...PatientFields
+  }
+}

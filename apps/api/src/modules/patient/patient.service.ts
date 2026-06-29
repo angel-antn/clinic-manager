@@ -59,6 +59,13 @@ export class PatientService {
     return patient;
   }
 
+  async deletePatient(id: string): Promise<boolean> {
+    const patient = await this.repository.findOne({ where: { id } });
+    if (!patient) throw new NotFoundException('Patient not found');
+    await this.repository.softDelete(id);
+    return true;
+  }
+
   async updatePatient(
     id: string,
     updates: {

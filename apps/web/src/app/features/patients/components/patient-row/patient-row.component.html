@@ -1,0 +1,25 @@
+<td class="cell cell--name">
+  <span class="full-name">{{ patient().name }} {{ patient().lastName }}</span>
+</td>
+<td class="cell cell--id">
+  <code class="id-number">{{ patient().idNumber }}</code>
+</td>
+<td class="cell cell--sex">
+  <cm-badge [variant]="sexVariant">{{ sexLabel }}</cm-badge>
+</td>
+<td class="cell cell--age">{{ patient().age }} años</td>
+<td class="cell cell--phone">{{ patient().phone }}</td>
+<td class="cell cell--actions" (click)="$event.stopPropagation()">
+  <cm-button variant="ghost" size="sm" (click)="edit.emit(patient())">
+    <cm-icon name="edit-2" [size]="13" />
+    Editar
+  </cm-button>
+  <button
+    class="icon-btn icon-btn--danger"
+    type="button"
+    title="Eliminar paciente"
+    (click)="delete.emit(patient())"
+  >
+    <cm-icon name="trash-2" [size]="14" />
+  </button>
+</td>

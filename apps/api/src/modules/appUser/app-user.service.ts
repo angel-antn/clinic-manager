@@ -116,6 +116,16 @@ export class AppUserService {
     return this.repository.save(user);
   }
 
+  async deleteUser(id: string, currentUserId: string): Promise<boolean> {
+    if (id === currentUserId) {
+      throw new BadRequestException('Cannot delete your own account');
+    }
+    const user = await this.repository.findOne({ where: { id } });
+    if (!user) throw new NotFoundException('User not found');
+    await this.repository.softDelete(id);
+    return true;
+  }
+
   async setUserActive(
     id: string,
     isActive: boolean,

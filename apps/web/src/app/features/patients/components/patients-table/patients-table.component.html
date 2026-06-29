@@ -1,0 +1,25 @@
+<div class="table-wrapper">
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="th">Paciente</th>
+        <th class="th">Identificación</th>
+        <th class="th">Sexo</th>
+        <th class="th">Edad</th>
+        <th class="th">Teléfono</th>
+        <th class="th">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (patient of patients(); track patient.id; let i = $index) {
+        <tr
+          cm-patient-row
+          [patient]="patient"
+          [style.animation-delay.ms]="i * 35"
+          (edit)="edit.emit($event)"
+          (delete)="delete.emit($event)"
+        ></tr>
+      }
+    </tbody>
+  </table>
+</div>

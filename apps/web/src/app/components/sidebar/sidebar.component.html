@@ -27,8 +27,18 @@
 </nav>
 
 <div class="footer">
-  <cm-button variant="ghost" (click)="auth.logout()">
+  <cm-button variant="ghost" (click)="showLogoutModal.set(true)">
     <cm-icon name="log-out" [size]="15" />
     Cerrar sesión
   </cm-button>
 </div>
+
+@if (showLogoutModal()) {
+  <cm-confirm-modal
+    title="Cerrar sesión"
+    message="¿Seguro que deseas cerrar sesión?"
+    confirmLabel="Cerrar sesión"
+    (confirm)="auth.logout()"
+    (close)="showLogoutModal.set(false)"
+  />
+}

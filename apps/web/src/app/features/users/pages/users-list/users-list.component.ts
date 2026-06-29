@@ -2,14 +2,15 @@ import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Subject, Subscription, firstValueFrom } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import {
+  DeleteUserGQL,
   GetUsersGQL,
-  SetUserActiveGQL,
   UserFieldsFragment,
 } from '../../../../../graphql/generated/graphql';
 import { AuthService } from '../../../../services/auth.service';
 import { CmButtonComponent } from '../../../../components/button/button.component';
 import { CmInputComponent } from '../../../../components/input/input.component';
 import { CmIconComponent } from '../../../../components/icon/icon.component';
+import { CmConfirmModalComponent } from '../../../../components/confirm-modal/confirm-modal.component';
 import { UsersTableComponent } from '../../components/users-table/users-table.component';
 import { CreateUserModalComponent } from '../../components/create-user-modal/create-user-modal.component';
 import { EditUserModalComponent } from '../../components/edit-user-modal/edit-user-modal.component';
@@ -23,6 +24,7 @@ const PAGE_SIZE = 20;
     CmButtonComponent,
     CmInputComponent,
     CmIconComponent,
+    CmConfirmModalComponent,
     UsersTableComponent,
     CreateUserModalComponent,
     EditUserModalComponent,
@@ -32,7 +34,7 @@ const PAGE_SIZE = 20;
 })
 export class UsersListComponent implements OnInit, OnDestroy {
   private readonly getUsersGql = inject(GetUsersGQL);
-  private readonly setUserActiveGql = inject(SetUserActiveGQL);
+  private readonly deleteUserGql = inject(DeleteUserGQL);
   readonly auth = inject(AuthService);
 
   readonly search = signal('');
@@ -42,6 +44,8 @@ export class UsersListComponent implements OnInit, OnDestroy {
   readonly loading = signal(false);
   readonly showCreateModal = signal(false);
   readonly editTarget = signal<UserFieldsFragment | null>(null);
+  readonly deleteTarget = signal<UserFieldsFragment | null>(null);
+  readonly deleting = signal(false);
 
   private readonly search$ = new Subject<string>();
   private sub?: Subscription;
@@ -114,17 +118,26 @@ export class UsersListComponent implements OnInit, OnDestroy {
     );
   }
 
-  async onToggleActive(user: UserFieldsFragment): Promise<void> {
+  onDeleteUser(user: UserFieldsFragment): void {
+    this.deleteTarget.set(user);
+  }
+
+  async confirmDeleteUser(): Promise<void> {
+    const user = this.deleteTarget();
+    if (!user) return;
+    this.deleting.set(true);
     try {
-      const result = await firstValueFrom(
-        this.setUserActiveGql.mutate({
-          variables: { input: { id: user.id, isActive: !user.isActive } },
-        })
+      await firstValueFrom(
+        this.deleteUserGql.mutate({ variables: { id: user.id } })
       );
-      const updated = result.data?.setUserActive;
-      if (updated) this.onUserUpdated(updated as UserFieldsFragment);
+      this.users.update((list) => list.filter((u) => u.id !== user.id));
+      this.total.update((t) => t - 1);
+      this.deleteTarget.set(null);
     } catch {
-      // silently ignore; user row stays unchanged
+      // silently ignore; modal closes naturally
+    } finally {
+      this.deleting.set(false);
     }
   }
+
 }

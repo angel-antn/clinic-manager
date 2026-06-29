@@ -4,6 +4,7 @@ import {
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
+  DeleteDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { Sex } from '../../common/enums/sex.enum';
@@ -28,7 +29,11 @@ export class Patient {
   lastName: string;
 
   @Field()
-  @Column({ name: 'birth_date', type: 'date' })
+  @Column({
+    name: 'birth_date',
+    type: 'date',
+    transformer: { to: (v) => v, from: (v) => (v ? new Date(v) : v) },
+  })
   birthDate: Date;
 
   @Field(() => Sex)
@@ -56,4 +61,7 @@ export class Patient {
   @Field({ nullable: true })
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
+
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt: Date | null;
 }

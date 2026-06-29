@@ -16,7 +16,7 @@
           [user]="user"
           [isSelf]="user.id === currentUserId()"
           (edit)="edit.emit($event)"
-          (toggleActive)="toggleActive.emit($event)"
+          (delete)="delete.emit($event)"
         ></tr>
       } @empty {
         <tr>

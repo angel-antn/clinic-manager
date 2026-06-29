@@ -1,0 +1,109 @@
+<div class="page">
+  <div class="page-nav">
+    <button class="back-btn" type="button" (click)="goBack()">
+      <cm-icon name="arrow-left" [size]="15" />
+      Pacientes
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-state">Cargando…</div>
+  } @else if (error()) {
+    <div class="error-state">{{ error() }}</div>
+  } @else if (patient(); as p) {
+    <div class="patient-header">
+      <div class="patient-identity">
+        <h1 class="patient-name">{{ p.name }} {{ p.lastName }}</h1>
+        <div class="age-annotation">
+          <cm-icon name="edit-2" [size]="12" />
+          {{ p.age }} años
+        </div>
+      </div>
+      <div class="header-actions">
+        <cm-button variant="ghost" size="sm" (click)="showEditModal.set(true)">
+          <cm-icon name="edit-2" [size]="13" />
+          Editar
+        </cm-button>
+        <button class="icon-btn icon-btn--danger" type="button" title="Eliminar paciente" (click)="showDeleteModal.set(true)">
+          <cm-icon name="trash-2" [size]="14" />
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="data-grid">
+        <div class="data-item">
+          <span class="data-label">Identificación</span>
+          <div class="data-value-row">
+            <span class="data-value">{{ p.idNumber }}</span>
+            <button class="copy-btn" type="button" title="Copiar" (click)="copyToClipboard(p.idNumber, 'id')">
+              <cm-icon [name]="copiedField() === 'id' ? 'check' : 'copy'" [size]="13" />
+            </button>
+          </div>
+        </div>
+        <div class="data-item">
+          <span class="data-label">Fecha de nacimiento</span>
+          <span class="data-value">{{ formatDate(p.birthDate) }}</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">Sexo</span>
+          <cm-badge [variant]="sexVariant">{{ sexLabel }}</cm-badge>
+        </div>
+        <div class="data-item">
+          <span class="data-label">Teléfono</span>
+          <div class="data-value-row">
+            <span class="data-value">{{ p.phone }}</span>
+            <button class="copy-btn" type="button" title="Copiar" (click)="copyToClipboard(p.phone, 'phone')">
+              <cm-icon [name]="copiedField() === 'phone' ? 'check' : 'copy'" [size]="13" />
+            </button>
+          </div>
+        </div>
+        @if (p.address) {
+          <div class="data-item data-item--wide">
+            <span class="data-label">Dirección</span>
+            <span class="data-value">{{ p.address }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <a class="link-card" [routerLink]="['/patients', p.id, 'records']">
+        <cm-icon name="file-text" [size]="20" />
+        <div class="link-card-text">
+          <span class="link-card-title">Historia médica</span>
+          <span class="link-card-desc">Consultas y entradas clínicas</span>
+        </div>
+        <cm-icon name="chevron-right" [size]="16" />
+      </a>
+      @if (isAdmin) {
+        <a class="link-card" [routerLink]="['/statistics', 'patient', p.id]">
+          <cm-icon name="bar-chart-2" [size]="20" />
+          <div class="link-card-text">
+            <span class="link-card-title">Estadísticas</span>
+            <span class="link-card-desc">Visitas e historial de consultas</span>
+          </div>
+          <cm-icon name="chevron-right" [size]="16" />
+        </a>
+      }
+    </div>
+  }
+</div>
+
+@if (showEditModal() && patient(); as p) {
+  <cm-edit-patient-modal
+    [patient]="p"
+    (updated)="onPatientUpdated($event)"
+    (close)="showEditModal.set(false)"
+  />
+}
+
+@if (showDeleteModal() && patient(); as p) {
+  <cm-confirm-modal
+    title="Eliminar paciente"
+    [message]="'¿Seguro que deseas eliminar a ' + p.name + ' ' + p.lastName + '? Esta acción no se puede deshacer.'"
+    [loading]="deleting()"
+    (confirm)="confirmDelete()"
+    (close)="showDeleteModal.set(false)"
+  />
+}

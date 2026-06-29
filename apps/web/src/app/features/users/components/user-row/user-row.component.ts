@@ -16,7 +16,7 @@ export class UserRowComponent {
   readonly isSelf = input(false);
 
   readonly edit = output<UserFieldsFragment>();
-  readonly toggleActive = output<UserFieldsFragment>();
+  readonly delete = output<UserFieldsFragment>();
 
   get roleLabel(): string {
     return this.user().role === 'admin' ? 'Admin' : 'Recepcionista';

@@ -23,7 +23,11 @@ export class MedicalRecordEntry {
   patientId: string;
 
   @Field()
-  @Column({ name: 'visit_date', type: 'date' })
+  @Column({
+    name: 'visit_date',
+    type: 'date',
+    transformer: { to: (v) => v, from: (v) => (v ? new Date(v) : v) },
+  })
   visitDate: Date;
 
   @Field()

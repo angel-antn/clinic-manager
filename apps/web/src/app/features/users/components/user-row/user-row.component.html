@@ -17,13 +17,12 @@
   </cm-button>
   @if (!isSelf()) {
     <button
-      class="icon-btn"
-      [class.icon-btn--danger]="user().isActive"
+      class="icon-btn icon-btn--danger"
       type="button"
-      [title]="user().isActive ? 'Desactivar' : 'Reactivar'"
-      (click)="toggleActive.emit(user())"
+      title="Eliminar usuario"
+      (click)="delete.emit(user())"
     >
-      <cm-icon [name]="user().isActive ? 'user-x' : 'user-check'" [size]="14" />
+      <cm-icon name="trash-2" [size]="14" />
     </button>
   }
 </td>

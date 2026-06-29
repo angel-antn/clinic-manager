@@ -41,6 +41,13 @@ export class PatientResolver {
     return this.patientService.findById(id);
   }
 
+  @Mutation(() => Boolean)
+  deletePatient(
+    @Args('id', { type: () => ID }) id: string,
+  ): Promise<boolean> {
+    return this.patientService.deletePatient(id);
+  }
+
   @Mutation(() => Patient)
   updatePatient(
     @Args('input') input: UpdatePatientInput,

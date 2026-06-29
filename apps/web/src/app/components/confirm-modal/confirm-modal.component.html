@@ -1,0 +1,17 @@
+<cm-modal [title]="title()" [description]="message()" (close)="close.emit()">
+  <div class="actions">
+    <cm-button variant="ghost" type="button" (click)="close.emit()">Cancelar</cm-button>
+    <cm-button variant="danger-outline" type="button" [disabled]="loading()" (click)="confirm.emit()">
+      {{ loading() ? 'Eliminando…' : confirmLabel() }}
+    </cm-button>
+  </div>
+</cm-modal>
+
+<style>
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+</style>

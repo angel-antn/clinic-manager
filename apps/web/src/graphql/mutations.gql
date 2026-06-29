@@ -32,3 +32,23 @@ mutation SetUserActive($input: SetUserActiveInput!) {
     ...UserFields
   }
 }
+
+mutation DeleteUser($id: ID!) {
+  deleteUser(id: $id)
+}
+
+mutation DeletePatient($id: ID!) {
+  deletePatient(id: $id)
+}
+
+mutation RegisterPatient($input: RegisterPatientInput!) {
+  registerPatient(input: $input) {
+    ...PatientFields
+  }
+}
+
+mutation UpdatePatient($input: UpdatePatientInput!) {
+  updatePatient(input: $input) {
+    ...PatientFields
+  }
+}

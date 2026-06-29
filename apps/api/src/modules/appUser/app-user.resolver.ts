@@ -1,4 +1,4 @@
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Resolver, Query, Mutation, Args, Int, ID } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
 import { AppUser } from './app-user.entity';
 import { AppUserService } from './app-user.service';
@@ -79,6 +79,16 @@ export class AppUserResolver {
       input.isActive,
       currentUser.id,
     );
+  }
+
+  @UseGuards(GqlAuthGuard, RolesGuard)
+  @Roles(Role.admin)
+  @Mutation(() => Boolean)
+  deleteUser(
+    @Args('id', { type: () => ID }) id: string,
+    @CurrentUser() currentUser: AppUser,
+  ): Promise<boolean> {
+    return this.appUserService.deleteUser(id, currentUser.id);
   }
 
   /* PLOP_INJECT_QUERY */

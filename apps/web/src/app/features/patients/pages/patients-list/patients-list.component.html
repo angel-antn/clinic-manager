@@ -1,0 +1,66 @@
+<div class="page">
+  <div class="page-header">
+    <h1 class="page-title">Pacientes</h1>
+    <cm-button variant="gradient" (click)="showRegisterModal.set(true)">
+      <cm-icon name="user-plus" [size]="15" />
+      Registrar paciente
+    </cm-button>
+  </div>
+
+  <div class="toolbar">
+    <cm-input
+      placeholder="Buscar por nombre, apellido o identificación…"
+      id="patients-search"
+      [value]="search()"
+      (valueChange)="onSearchChange($event)"
+    />
+  </div>
+
+  @if (loadError()) {
+    <p class="cm-alert--error">{{ loadError() }}</p>
+  } @else if (loading() && patients().length === 0) {
+    <div class="loading-state">Cargando…</div>
+  } @else if (!loading() && patients().length === 0) {
+    <div class="empty-state">
+      <cm-icon name="users" [size]="28" />
+      <p>
+        @if (search()) {
+          Sin resultados para "{{ search() }}"
+        } @else {
+          No hay pacientes registrados aún.
+        }
+      </p>
+    </div>
+  } @else {
+    <cm-patients-table
+      [patients]="patients()"
+      (edit)="editTarget.set($event)"
+      (delete)="onDeletePatient($event)"
+    />
+  }
+</div>
+
+@if (showRegisterModal()) {
+  <cm-register-patient-modal
+    (registered)="onPatientRegistered($event)"
+    (close)="showRegisterModal.set(false)"
+  />
+}
+
+@if (editTarget(); as patient) {
+  <cm-edit-patient-modal
+    [patient]="patient"
+    (updated)="onPatientUpdated($event)"
+    (close)="editTarget.set(null)"
+  />
+}
+
+@if (deleteTarget(); as patient) {
+  <cm-confirm-modal
+    title="Eliminar paciente"
+    [message]="'¿Seguro que deseas eliminar a ' + patient.name + ' ' + patient.lastName + '? Esta acción no se puede deshacer.'"
+    [loading]="deleting()"
+    (confirm)="confirmDeletePatient()"
+    (close)="deleteTarget.set(null)"
+  />
+}

@@ -105,6 +105,9 @@ a { color: inherit; text-decoration: none; }
 .cm-btn--danger { background: var(--danger); color: #fff; }
 .cm-btn--danger:hover:not(:disabled) { filter: brightness(1.08); }
 
+.cm-btn--danger-outline { background: transparent; color: var(--danger); border: 1px solid #fecaca; }
+.cm-btn--danger-outline:hover:not(:disabled) { background: #fef2f2; }
+
 .cm-btn--white {
   background: #ffffff;
   color: var(--navy);

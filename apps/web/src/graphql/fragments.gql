@@ -6,3 +6,17 @@ fragment UserFields on AppUser {
   role
   isActive
 }
+
+fragment PatientFields on Patient {
+  id
+  idNumber
+  name
+  lastName
+  birthDate
+  sex
+  phone
+  address
+  age
+  createdAt
+  updatedAt
+}
