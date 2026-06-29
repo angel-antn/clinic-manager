@@ -137,29 +137,61 @@ Patrón por módulo (vía `pnpm plop new_module`): `*.entity.ts` (TypeORM `@Enti
 Flujo de tipos: tras cada batch de backend nuevo → `pnpm get-schema` (actualiza
 `apps/web/src/graphql/api_schema.graphql`) → escribir operaciones en `fragments.gql`/`queries.gql`/
 `mutations.gql` → `pnpm codegen` (genera servicios Angular tipados en `graphql/generated/graphql.ts`).
-Reutilizar las clases del sistema de diseño ya existentes en `styles.css` (`tk-*`) y como referencia
-el `styleguide.component.ts`. Componentes standalone + signals + control flow.
+Componentes standalone + signals + control flow (`@if`, `@else`).
+
+### Principios de componentes (obligatorio en cada batch)
+
+- **Pensar en componentes primero.** Antes de escribir HTML en una página, identificar qué partes
+  tienen identidad propia (fila de tabla, formulario, bloque de filtros, tarjeta de detalle) y
+  extraerlas a su propio componente.
+- **HOC para estructura repetida.** Si varios sitios comparten la misma envoltura visual (card,
+  page wrapper, sección con título), usar `cm-card`, `cm-page` u otro HOC existente. No duplicar
+  estilos de estructura en cada feature.
+- **Componentes compartidos en `src/app/components/`.** Cualquier pieza usada en más de un lugar
+  vive ahí. Ya existen: `cm-badge`, `cm-card`, `cm-page`, `cm-modal`, `cm-icon`, `cm-button`,
+  `cm-input`, `cm-sidebar`.
+- **Segmentar como en `features/auth/`.** Cada feature sigue la misma estructura: `pages/` (rutas)
+  y `components/` (piezas de esa feature). Una página orquesta; los componentes renderizan.
+- **Componentes pequeños y legibles.** Si un template supera ~80 líneas o el TS ~100, hay algo
+  extraíble. Preferir muchos componentes simples a uno complejo.
+- **No duplicar estilos.** Los estilos de card, badge, botón, input y alert ya están en `styles.css`
+  o en sus componentes. Reutilizar siempre.
 
 ### Batch F1 — Shell, Apollo con auth y login
-- **Auth en Apollo**: interceptor/link que adjunta `Authorization: Bearer <token>` en
-  `app.config.ts`; manejar 401/expirado → limpiar token y redirigir a login.
-- `AuthService` (signals): guarda token en `localStorage`, expone usuario actual (`me`), `login()`,
-  `logout()` (descarta token, RF-03 stateless).
-- `authGuard` (`CanActivateFn`) y `roleGuard` (admin) para rutas protegidas.
-- **Layout shell**: componente con chrome marino + sidebar (`tk-nav`) y `<router-outlet>` para el
-  contenido en "papel de receta", basado en el styleguide. Reestructurar `app.routes.ts`: rutas
-  públicas (`/login`) y protegidas bajo el shell.
-- **Página de Login** (RF-01): card centrada estilo Takemi, error genérico, animación `tk-stamp-in`;
-  enlace a "olvidé mi contraseña".
-- **Verificación:** login real contra la API guarda token y entra al shell; rutas protegidas
-  redirigen a login sin token; logout limpia sesión.
+- Apollo link con `Authorization: Bearer <token>` en `app.config.ts`; 401 → limpia token y redirige.
+- `AuthService` (signals): token en `localStorage` bajo clave `'tk_token'`, `user()` signal, `login()`, `logout()`.
+- `authGuard` y `adminGuard` (`CanActivateFn`).
+- Shell (`CmShellComponent`): sidebar fijo + `<router-outlet>`. Rutas: `/login` público, `/` protegido con hijos.
+- Login: `app-auth-layout` + `app-auth-card` (gradient top bar, deep shadow, max-width 23rem).
+- **Credenciales de prueba:** `admin@clinic.local` / `changeme123`.
 
-### Batch F2 — Perfil y cambio de contraseña por OTP
-- Página de **perfil** del usuario actual.
-- Flujo OTP en UI: solicitar OTP (botón) → formulario con **OTP + nueva contraseña** →
-  `resetPasswordWithOtp`. Misma UI reutilizable desde "olvidé mi contraseña" en el login (pidiendo
-  el correo primero).
-- **Verificación:** solicitar OTP llega al correo; cambiar contraseña y volver a entrar con la nueva.
+### Batch F2 — Componentes compartidos y flujo OTP
+> El plan original incluía una página de perfil. Se eliminó por decisión de diseño: el cambio de
+> contraseña solo es accesible desde el login (modal), no desde un perfil. No hay página de perfil.
+
+**Librería de componentes** (`src/app/components/`):
+- `cm-badge` — variantes `blue | gray | green | red | amber`; solo cambia el color, borde homologado.
+- `cm-card` — HOC con inputs `title` y `description` opcionales; `:host` lleva los estilos de card.
+- `cm-page` — HOC con input `title`; `:host { max-width: 44rem }`.
+- `cm-modal` — inputs `title`, `description`, output `close`; cierra al hacer clic en el backdrop;
+  usa `cm-icon` para el botón ✕.
+- `cm-icon` — wrapper de `feather-icons` con `DomSanitizer`; inputs `name` y `size`.
+- `cm-button` — variantes `primary | ghost | gradient | danger | white`; `primary` y `gradient`
+  usan el mismo gradiente `135deg #0EA5E9 → #8B5CF6`; padding unificado `0.6rem 1.1rem` en todos.
+- `cm-input` — ya existía; sin cambios.
+
+**Sidebar** (`CmSidebarComponent`) rediseñado:
+- Fondo blanco, borde derecho `var(--border)`.
+- User-block arriba: avatar circular con gradiente, nombre + rol.
+- Nav items con iconos Feather 17px + texto; label de sección "MENÚ".
+- Activo: fondo `var(--accent-bg)`, color navy.
+- Footer: botón `ghost` "Cerrar sesión" con icono `log-out`.
+
+**Flujo OTP** (`OtpChangePasswordComponent`):
+- Reutilizable: con `prefillEmail` (usuario autenticado) o sin él (muestra campo de correo).
+- Pasos: `idle → requested → success`.
+- Integrado como modal en `/login` (botón "¿Olvidaste tu contraseña?"). Modal muestra descripción.
+- No hay página `/forgot-password` ni página `/profile`.
 
 ### Batch F3 — Gestión de usuarios (admin)
 - Lista `tk-table` con búsqueda en vivo, badges de rol/estado, paginación >20 (RF-08).
@@ -213,5 +245,6 @@ el `styleguide.component.ts`. Componentes standalone + signals + control flow.
 - API: `apps/api/src/app.module.ts` (auto-registro plop), `src/common/enums/`,
   `src/modules/{appUser,auth,patient,medicalRecordEntry}/`, `src/seed.ts`, `.env(.example)`.
 - Web: `apps/web/src/app/app.config.ts` (Apollo + auth link), `app.routes.ts`,
-  `src/app/styleguide/` (referencia), `src/styles.css` (`tk-*` ya disponibles),
+  `src/styles.css` (design system — variables, botones, inputs, alerts),
+  `src/app/components/` (badge, card, page, modal, icon, button, input, sidebar),
   `src/graphql/*.gql` + `generated/`.

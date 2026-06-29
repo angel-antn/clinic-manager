@@ -1,15 +1,23 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { AuthService } from '../../../../services/auth.service';
 import { AuthLayoutComponent } from '../../components/auth-layout/auth-layout.component';
 import { AuthCardComponent } from '../../components/auth-card/auth-card.component';
 import { CmButtonComponent } from '../../../../components/button/button.component';
 import { CmInputComponent } from '../../../../components/input/input.component';
+import { CmModalComponent } from '../../../../components/modal/modal.component';
+import { OtpChangePasswordComponent } from '../../components/otp-change-password/otp-change-password.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [RouterLink, AuthLayoutComponent, AuthCardComponent, CmButtonComponent, CmInputComponent],
+  imports: [
+    AuthLayoutComponent,
+    AuthCardComponent,
+    CmButtonComponent,
+    CmInputComponent,
+    CmModalComponent,
+    OtpChangePasswordComponent,
+  ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
 })
@@ -20,6 +28,7 @@ export class LoginComponent {
   readonly password = signal('');
   readonly error = signal('');
   readonly loading = signal(false);
+  readonly showForgotModal = signal(false);
 
   async onSubmit(event: Event): Promise<void> {
     event.preventDefault();

@@ -3,3 +3,11 @@ mutation Login($input: LoginInput!) {
     accessToken
   }
 }
+
+mutation RequestPasswordOtp($input: RequestPasswordOtpInput!) {
+  requestPasswordOtp(input: $input)
+}
+
+mutation ResetPasswordWithOtp($input: ResetPasswordWithOtpInput!) {
+  resetPasswordWithOtp(input: $input)
+}

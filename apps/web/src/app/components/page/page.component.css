@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  max-width: 44rem;
+}
+
+.page-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 1.75rem;
+}

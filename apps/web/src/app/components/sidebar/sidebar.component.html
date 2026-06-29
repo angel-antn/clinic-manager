@@ -1,31 +1,34 @@
-<div class="brand">
-  <span class="brand-mark">✚</span>
-  <span class="brand-name">Clinic Manager</span>
-</div>
+@if (auth.user(); as user) {
+  <div class="user-block">
+    <div class="user-avatar">{{ initials }}</div>
+    <div class="user-meta">
+      <p class="user-name">{{ user.name }} {{ user.lastName }}</p>
+      <p class="user-role">{{ user.role === 'admin' ? 'Administrador' : 'Recepcionista' }}</p>
+    </div>
+  </div>
+}
 
-<nav class="nav-items">
-  <a class="cm-nav__item" routerLink="/patients" routerLinkActive="is-active">
-    Pacientes
+<nav class="nav">
+  <p class="nav-label">Menú</p>
+  <a class="nav-item" routerLink="/patients" routerLinkActive="is-active">
+    <cm-icon name="users" [size]="17" />
+    <span>Pacientes</span>
   </a>
   @if (auth.user()?.role === 'admin') {
-    <a class="cm-nav__item" routerLink="/users" routerLinkActive="is-active">
-      Usuarios
+    <a class="nav-item" routerLink="/users" routerLinkActive="is-active">
+      <cm-icon name="user-check" [size]="17" />
+      <span>Usuarios</span>
     </a>
-    <a class="cm-nav__item" routerLink="/statistics" routerLinkActive="is-active">
-      Estadísticas
+    <a class="nav-item" routerLink="/statistics" routerLinkActive="is-active">
+      <cm-icon name="bar-chart-2" [size]="17" />
+      <span>Estadísticas</span>
     </a>
   }
-  <a class="cm-nav__item" routerLink="/profile" routerLinkActive="is-active">
-    Perfil
-  </a>
 </nav>
 
-<div class="user-footer">
-  @if (auth.user(); as user) {
-    <p class="user-name">{{ user.name }} {{ user.lastName }}</p>
-    <p class="user-role">{{ user.role }}</p>
-  }
-  <button class="cm-btn cm-btn--ghost cm-btn--sm logout-btn" (click)="auth.logout()">
+<div class="footer">
+  <cm-button variant="ghost" (click)="auth.logout()">
+    <cm-icon name="log-out" [size]="15" />
     Cerrar sesión
-  </button>
+  </cm-button>
 </div>

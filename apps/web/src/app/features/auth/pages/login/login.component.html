@@ -38,6 +38,19 @@
       </cm-button>
     </form>
 
-    <a class="forgot-link" routerLink="/forgot-password">¿Olvidaste tu contraseña?</a>
+    <button class="forgot-link" type="button" (click)="showForgotModal.set(true)">
+      ¿Olvidaste tu contraseña?
+    </button>
+
   </app-auth-card>
 </app-auth-layout>
+
+@if (showForgotModal()) {
+  <cm-modal
+    title="Recuperar contraseña"
+    description="Ingresa tu correo y te enviaremos un código de un solo uso para restablecer tu contraseña."
+    (close)="showForgotModal.set(false)"
+  >
+    <cm-otp-change-password />
+  </cm-modal>
+}

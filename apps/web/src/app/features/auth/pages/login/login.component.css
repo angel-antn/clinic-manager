@@ -42,9 +42,14 @@
 
 .forgot-link {
   display: block;
+  width: 100%;
+  background: none;
+  border: none;
   text-align: center;
   margin-top: 1.25rem;
+  font-family: var(--font);
   font-size: var(--text-sm);
   color: var(--text3);
+  cursor: pointer;
 }
 .forgot-link:hover { color: var(--accent); }

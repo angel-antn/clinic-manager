@@ -1,4 +1,5 @@
-.auth-card {
+:host {
+  display: block;
   background: var(--surface);
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 8px 40px rgba(99,102,241,0.10);
@@ -9,7 +10,7 @@
   overflow: hidden;
 }
 
-.auth-card::before {
+:host::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
