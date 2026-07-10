@@ -55,6 +55,14 @@ cp apps/api/.env.example apps/api/.env
 
 The default values work with the local Docker PostgreSQL. Edit `apps/api/.env` if you need to change anything.
 
+#### Email / OTP
+
+Outside of production the password-reset OTP is printed to the API console instead of being emailed, so
+the `SMTP_*` and `MAIL_FROM` variables can stay empty while developing.
+
+Set `SEND_EMAIL_ON_DEV=true` to send the email for real in development — this requires `SMTP_HOST`,
+`SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` to be filled in. In production the email is always sent.
+
 ### 3. Start PostgreSQL
 
 ```bash
@@ -62,6 +70,15 @@ docker compose up -d
 ```
 
 PostgreSQL will be available at `postgresql://postgres:postgres@localhost:5432/clinic_manager_db`.
+
+### 4. Create the first user
+
+```bash
+cd apps/api && pnpm seed
+```
+
+Creates the admin from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` in `apps/api/.env` — those are your
+login credentials. There is no sign-up; without this step every login returns `Invalid credentials`.
 
 ---
 
